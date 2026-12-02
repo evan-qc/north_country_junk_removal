@@ -7,7 +7,6 @@ import FAQ from '../components/FAQ.astro';
 import TownList from '../components/TownList.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
-import Placeholder from '../components/Placeholder.astro';
 import Icon from '../components/Icon.astro';
 import { serviceBySlug } from '../lib/site';
 import { breadcrumbSchema, faqSchema, serviceSchema, type FaqItem } from '../lib/schema';
@@ -85,8 +84,7 @@ const cantTake = ['Paint', 'Solvents', 'Chemicals', 'Propane tanks', 'Asbestos',
         <ul class="x-list">
           {cantTake.map((t) => <li>{t}</li>)}
         </ul>
-        <p class="muted"><Placeholder text="confirm list" /></p>
-        <p>Not sure about something? Text us a photo and we'll tell you, or point you to who can take it.</p>
+        <p>Not sure about something? Ask in your quote request and we'll tell you, or point you to who can take it.</p>
       </div>
     </div>
   </section>
@@ -146,7 +144,7 @@ const cantTake = ['Paint', 'Solvents', 'Chemicals', 'Propane tanks', 'Asbestos',
       <div>
         <h2 id="final-cta">Get your {svc.name.toLowerCase()} quote</h2>
         <p class="lead final-cta__text">
-          Send a photo, get a firm price, and we'll handle the heavy lifting. Reuse first, landfill last.
+          Fill out the quick form for a firm price, and we'll handle the heavy lifting. Reuse first, landfill last.
         </p>
         <p><a href="/get-a-quote/" class="btn btn--light">Go to the quote page</a></p>
       </div>

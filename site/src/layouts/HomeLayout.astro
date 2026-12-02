@@ -5,11 +5,12 @@ import StepList from '../components/StepList.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import DiversionCounter from '../components/DiversionCounter.astro';
 import TownList from '../components/TownList.astro';
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { Image } from 'astro:assets';
+import badge from '../assets/brand/logo-badge.png';
+import business from '../data/business.json';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { services } from '../lib/site';
+import { services, showDiversionCounter } from '../lib/site';
 
 interface Props {
   title: string;
@@ -24,7 +25,7 @@ const { title, description } = Astro.props;
         <p class="eyebrow hero__eyebrow">Lewis &amp; Jefferson Counties, NY</p>
         <h1 id="hero-heading">Junk Removal That Skips the Landfill</h1>
         <p class="lead hero__promise">
-          Send a photo, get a firm quote, and we haul it away. Then we resell, donate, or recycle everything we can.
+          Request a quote online, get a firm price, and we haul it away. Then we resell, donate, or recycle everything we can.
         </p>
         <div class="btn-row">
           <a href="/get-a-quote/" class="btn btn--primary">Get a Free Quote</a>
@@ -37,7 +38,21 @@ const { title, description } = Astro.props;
         </ul>
       </div>
       <div class="hero__media">
-        <PhotoPlaceholder label="hero photo: our truck and trailer on a real job" width={1200} height={900} />
+        {/*
+          TODO(hero photo): replace the logo with a real job photo of our truck and trailer once we have one.
+          Keep it under 120 KB: put it in src/assets/, use <Image> with width/height, loading="eager",
+          fetchpriority="high", and descriptive alt text and file name (e.g. junk-removal-truck-lowville-ny.jpg).
+        */}
+        <Image
+          src={badge}
+          width={420}
+          height={420}
+          densities={[1, 2]}
+          loading="eager"
+          fetchpriority="high"
+          alt="North Country Junk Removal logo: a pickup truck loaded with a mattress, furniture, and bottles"
+          class="hero__logo"
+        />
       </div>
     </div>
   </section>
@@ -81,7 +96,19 @@ const { title, description } = Astro.props;
         </p>
         <p><a href="/where-it-goes/">See where your stuff goes</a></p>
       </div>
-      <DiversionCounter tone="navy" />
+      {
+        showDiversionCounter ? (
+          <DiversionCounter tone="navy" />
+        ) : (
+          /* Shown until the diversion counter has real numbers (see showDiversionCounter in lib/site.ts). */
+          <ol class="mission__order">
+            <li><Icon name="tag" size={22} /> <span><strong>Reuse:</strong> resell what still works</span></li>
+            <li><Icon name="heart" size={22} /> <span><strong>Donate:</strong> give usable things to local partners</span></li>
+            <li><Icon name="recycle" size={22} /> <span><strong>Recycle:</strong> scrap metal, electronics, cardboard</span></li>
+            <li><Icon name="landfill" size={22} /> <span><strong>Landfill last:</strong> only true junk</span></li>
+          </ol>
+        )
+      }
     </div>
   </section>
 
@@ -91,22 +118,29 @@ const { title, description } = Astro.props;
       <h2 id="area-heading">Serving Lewis and Jefferson Counties</h2>
       <p class="prose">
         From Tug Hill camps and Lowville farmhouses to Watertown apartments, Fort Drum moves, and 1000 Islands
-        cottages. If your town isn't listed, text us anyway; we often can.
+        cottages. If your town isn't listed, request a quote anyway; we often can.
       </p>
-      <TownList showPlaceholder />
+      <TownList />
       <p><a href="/service-area/">More about where we work</a></p>
     </div>
   </section>
 
-  <section class="section section--ice" aria-labelledby="reviews-heading">
+  {/*
+    TODO(reviews): replace this section with real customer reviews (e.g. from the Google Business Profile)
+    once we have a few. Never write or paraphrase reviews ourselves.
+  */}
+  <section class="section section--ice" aria-labelledby="follow-heading">
     <div class="container">
-      <p class="eyebrow">Reviews</p>
-      <h2 id="reviews-heading">What neighbors say</h2>
+      <p class="eyebrow">Follow along</p>
+      <h2 id="follow-heading">See our latest jobs on Facebook</h2>
       <p class="prose">
-        We're a new local business, and we'd rather show you real reviews than make them up. Customer reviews will
-        appear here as jobs are completed. <Placeholder text="first customer reviews from the Google Business Profile" />
+        We're a new local business. Follow us on Facebook for recent jobs, what we've kept out of the landfill, and
+        news from around Lewis and Jefferson Counties.
       </p>
-      <p><a href="/jobs/">See recent jobs</a> or read our <a href="/guides/">local disposal guides</a>.</p>
+      <div class="btn-row">
+        <a class="btn btn--secondary" href={business.social.facebook} rel="noopener">North Country Junk Removal on Facebook</a>
+      </div>
+      <p>Or read our <a href="/guides/">local disposal guides</a>.</p>
     </div>
   </section>
 
@@ -171,6 +205,39 @@ const { title, description } = Astro.props;
       grid-template-columns: 1fr 1fr;
       gap: var(--s8);
     }
+  }
+  .hero__media {
+    display: flex;
+    justify-content: center;
+  }
+  .hero__logo {
+    width: min(100%, 240px);
+    height: auto;
+    border-radius: 50%;
+  }
+  @media (min-width: 900px) {
+    .hero__logo {
+      width: min(100%, 420px);
+    }
+  }
+  .mission__order {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .mission__order li {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0;
+    color: var(--color-ice);
+    font-size: 1.1rem;
+  }
+  .mission__order .icon {
+    flex: none;
+    color: var(--color-orange);
   }
   .mission p {
     color: var(--color-ice);

@@ -1,7 +1,6 @@
 ---
 /** Static diversion stats from src/data/diversion.json (no animation). */
 import diversion from '../data/diversion.json';
-import Placeholder from './Placeholder.astro';
 import { formatDate } from '../lib/site';
 interface Props {
   tone?: 'light' | 'navy';
@@ -10,31 +9,22 @@ const { tone = 'light' } = Astro.props;
 const hasData = diversion.poundsDiverted > 0;
 const pounds = diversion.poundsDiverted.toLocaleString('en-US');
 ---
-<div class:list={['counter', `counter--${tone}`]}>
-  {
-    hasData ? (
-      <>
-        <div class="counter__stat">
-          <span class="counter__num">{pounds}</span>
-          <span class="counter__label">pounds kept out of the landfill</span>
-        </div>
-        <div class="counter__stat">
-          <span class="counter__num">{diversion.percentDiverted}%</span>
-          <span class="counter__label">of what we haul gets resold, donated, or recycled</span>
-        </div>
-        <p class="counter__asof">As of {formatDate(diversion.asOf)}. We weigh and log every load.</p>
-      </>
-    ) : (
-      <div class="counter__stat counter__stat--empty">
-        <span class="counter__num">Counting starts now</span>
-        <span class="counter__label">
-          We weigh and log every load, and this counter shows how many pounds we've kept out of the landfill.{' '}
-          <Placeholder text="diversion stats: set poundsDiverted and percentDiverted in src/data/diversion.json" />
-        </span>
+{/* Renders nothing until diversion.json has real numbers (see showDiversionCounter in lib/site.ts). */}
+{
+  hasData && (
+    <div class:list={['counter', `counter--${tone}`]}>
+      <div class="counter__stat">
+        <span class="counter__num">{pounds}</span>
+        <span class="counter__label">pounds kept out of the landfill</span>
       </div>
-    )
-  }
-</div>
+      <div class="counter__stat">
+        <span class="counter__num">{diversion.percentDiverted}%</span>
+        <span class="counter__label">of what we haul gets resold, donated, or recycled</span>
+      </div>
+      <p class="counter__asof">As of {formatDate(diversion.asOf)}.</p>
+    </div>
+  )
+}
 <style>
   .counter {
     display: grid;
@@ -66,13 +56,6 @@ const pounds = diversion.poundsDiverted.toLocaleString('en-US');
   }
   .counter__label {
     font-weight: 600;
-  }
-  .counter__stat--empty {
-    grid-column: 1 / -1;
-  }
-  .counter__stat--empty .counter__num {
-    font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
-    margin-bottom: var(--s1);
   }
   .counter__asof {
     grid-column: 1 / -1;

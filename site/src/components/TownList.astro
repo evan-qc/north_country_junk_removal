@@ -1,14 +1,12 @@
 ---
 import { counties } from '../lib/site';
-import Placeholder from './Placeholder.astro';
 interface Props {
   /** Restrict to one county by name. */
   county?: string;
   compact?: boolean;
-  showPlaceholder?: boolean;
   headingLevel?: 'h2' | 'h3';
 }
-const { county, compact = false, showPlaceholder = false, headingLevel = 'h3' } = Astro.props;
+const { county, compact = false, headingLevel = 'h3' } = Astro.props;
 const list = county ? counties.filter((c) => c.name === county) : counties;
 const H = headingLevel;
 ---
@@ -25,7 +23,6 @@ const H = headingLevel;
       </div>
     ))
   }
-  {showPlaceholder && <p class="towns__note"><Placeholder text="confirm towns" /></p>}
 </div>
 <style>
   .towns {
@@ -57,9 +54,5 @@ const H = headingLevel;
   }
   .towns--compact .towns__list li {
     font-size: 0.9rem;
-  }
-  .towns__note {
-    grid-column: 1 / -1;
-    margin: 0;
   }
 </style>

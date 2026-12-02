@@ -1,5 +1,6 @@
 import business from '../data/business.json';
 import serviceArea from '../data/service-area.json';
+import diversion from '../data/diversion.json';
 
 export const SITE_ORIGIN = 'https://skipthelandfill.com';
 
@@ -126,3 +127,10 @@ export const quoteFormEnabled = quoteConfig.hookUrl.startsWith('https://') || qu
 export function smsWithBody(body: string): string {
   return `sms:${phoneE164}?&body=${encodeURIComponent(body)}`;
 }
+
+/**
+ * Diversion counter (pounds / percent kept out of the landfill) is HIDDEN until real numbers exist.
+ * TO RESTORE: set poundsDiverted, percentDiverted, and asOf in src/data/diversion.json.
+ * The counter then reappears automatically on the home page and on /where-it-goes/.
+ */
+export const showDiversionCounter = diversion.poundsDiverted > 0;
