@@ -1,0 +1,85 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/**'
+      - '.github/workflows/site.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'scripts/**'
+      - '.github/workflows/site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    env:
+      # Public build-time values only (Settings > Secrets and variables > Actions > Variables).
+      PUBLIC_API_BASE: ${{ vars.PUBLIC_API_BASE || 'https://api.skipthelandfill.com' }}
+      PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+      PUBLIC_SMS_NUMBER: ${{ vars.PUBLIC_SMS_NUMBER }}
+      PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Type and template check
+        run: npx astro check
+
+      - name: Build
+        run: npx astro build
+
+      - name: Check JSON-LD
+        run: node ../scripts/check-jsonld.mjs dist
+
+      - name: Check SEO head tags, headings, mailto links, sitemap
+        run: node ../scripts/check-seo.mjs dist
+
+      - name: Check internal links
+        run: npx linkinator dist --recurse --skip "^https://" --verbosity error
+
+      - name: Lighthouse CI (mobile budgets)
+        run: npx lhci autorun
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

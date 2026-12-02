@@ -1,0 +1,35 @@
+---
+/** Labeled gray box used until real job photos exist. Never stock photos. */
+interface Props {
+  label: string;
+  width?: number;
+  height?: number;
+  class?: string;
+}
+const { label, width = 1200, height = 800, class: className } = Astro.props;
+---
+<div
+  class:list={['photo-ph', className]}
+  style={`aspect-ratio: ${width} / ${height}`}
+  role="img"
+  aria-label={`Photo coming soon: ${label}`}
+>
+  <span class="photo-ph__label">[PLACEHOLDER: {label}]</span>
+</div>
+<style>
+  .photo-ph {
+    width: 100%;
+    background: var(--color-photo-ph);
+    border: 2px dashed #8c96a8;
+    border-radius: var(--radius);
+    display: grid;
+    place-items: center;
+    padding: var(--s2);
+    text-align: center;
+  }
+  .photo-ph__label {
+    font-weight: 600;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+</style>

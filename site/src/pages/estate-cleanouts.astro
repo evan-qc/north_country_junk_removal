@@ -1,0 +1,99 @@
+---
+import ServiceLayout, { type ServicePageProps } from '../layouts/ServiceLayout.astro';
+
+const page: ServicePageProps = {
+  slug: 'estate-cleanouts',
+  title: 'Estate Cleanouts, Lewis & Jefferson | North Country Junk Removal',
+  description:
+    'Gentle estate cleanouts in Lewis and Jefferson Counties, NY. We save keepsakes, donate what we can, and work with your realtor. Text us for a free, firm quote.',
+  h1: 'Estate Cleanouts in the North Country',
+  serviceType: 'Estate cleanout',
+  emailSubject: 'Estate cleanout inquiry',
+  intro: [
+    'Clearing out a loved one\'s home is hard, and you don\'t have to do it alone. We handle estate cleanouts across Lewis and Jefferson Counties, sorting carefully so keepsakes stay with the family and good furniture and household goods are donated or resold instead of thrown away.',
+    'You don\'t need to be there. Send photos or a short video of each room, tell us what the family is keeping, and we\'ll take care of the rest.',
+  ],
+  takeHeading: 'What we clear out',
+  takeIntro: 'Everything left in the house, except hazardous materials:',
+  take: [
+    'Furniture from every room',
+    'Kitchenware, dishes, and small appliances',
+    'Clothing, linens, and shoes',
+    'Books, papers, and boxes (anything that looks personal or important is set aside)',
+    'Large appliances, including refrigerators and freezers',
+    'Basement, attic, and garage contents',
+    'Yard and outbuilding items: lawn furniture, tools, and scrap metal',
+  ],
+  steps: [
+    {
+      title: 'Show us the house',
+      text: 'Send photos or a short video room by room, or meet us there for a walkthrough. Tell us what\'s staying with the family.',
+      icon: 'camera',
+    },
+    {
+      title: 'Get a firm quote and a plan',
+      text: 'We quote the whole job up front and pick a date that works with your listing or closing.',
+      icon: 'quote',
+    },
+    {
+      title: 'We sort, clear, and sweep',
+      text: 'We set aside photos, papers, and personal items, clear the house, and leave it broom-clean.',
+      icon: 'home',
+    },
+  ],
+  whereItGoes: [
+    'A lifetime in one house adds up to a lot of good, useful things. Furniture, dishes, tools, and linens in decent shape are resold or donated, so they keep serving North Country households. <mark class="placeholder">[PLACEHOLDER: partner names]</mark>',
+    'Appliances and metal go to scrap metal recycling, TVs and electronics go to an electronics recycler, and clean cardboard and paper are recycled. Only what\'s truly worn out goes to the landfill in Rodman.',
+    'If the family would like a donation receipt for items given to a charity, let us know before the job starts. <mark class="placeholder">[PLACEHOLDER: confirm donation receipts]</mark>',
+  ],
+  townsText:
+    'Estate cleanouts take us all over both counties: village homes in Lowville and Carthage, farmhouses outside Copenhagen and Turin, and family homes in Watertown, Adams, and Clayton.',
+  faq: [
+    {
+      q: 'Do I need to be there during the cleanout?',
+      a: 'No. Many families live far away. Tell us what to keep, arrange a way for us to get in, and we\'ll handle the rest and keep you posted by text.',
+    },
+    {
+      q: 'What happens to family photos and papers you find?',
+      a: 'We set aside photos, letters, documents, jewelry, and anything personal in marked boxes. Nothing personal is thrown away without your okay.',
+    },
+    {
+      q: 'Can you work with our realtor or attorney?',
+      a: 'Yes. We can meet your realtor at the house, work around showings, and finish before a listing or closing date.',
+    },
+    {
+      q: 'How long does an estate cleanout take?',
+      a: 'It depends on the size of the home and how full it is. We\'ll give you a timeline along with your quote, and we plan around any date the house needs to be empty.',
+    },
+    {
+      q: 'How is an estate cleanout priced?',
+      a: 'We look at how much there is, the stairs and rooms involved, and how much can be resold, donated, or recycled. You get a firm quote before we start.',
+    },
+  ],
+  related: ['furniture-removal', 'garage-basement-cleanouts', 'appliance-removal'],
+  guides: [{ href: '/guides/lewis-county-transfer-station-fees/', title: 'Lewis County transfer station fees' }],
+};
+---
+<ServiceLayout {...page}>
+  <section class="section" aria-labelledby="gentle-heading">
+    <div class="container prose">
+      <h2 id="gentle-heading">You don't need to be there</h2>
+      <p>
+        If you live out of town, or you simply can't face the house right now, that's okay. Tell us what to keep and
+        we'll handle the rest. We can text you photos as we go, so you can see the progress and answer questions from
+        wherever you are.
+      </p>
+      <h2>Sorting keepsakes</h2>
+      <p>
+        Before anything is loaded, we go through drawers, closets, and boxes looking for the things a family would want:
+        photographs, letters, jewelry, military papers, deeds and bank documents, and anything with a name on it. Those
+        go into marked boxes for you to pick up, or we can drop them with a family member nearby.
+      </p>
+      <h2>Working with your realtor</h2>
+      <p>
+        Selling the house? We can meet your realtor at the property, work around showings, and finish before the listing
+        photos or the closing. If the house has to be empty by a certain date, tell us and we'll plan backward from it.
+      </p>
+    </div>
+  </section>
+</ServiceLayout>

@@ -1,0 +1,13 @@
+{
+  "_note": "[PLACEHOLDER: confirm towns]",
+  "counties": [
+    {
+      "name": "Lewis County",
+      "towns": ["Lowville", "Croghan", "Castorland", "Copenhagen", "Harrisville", "Port Leyden", "Lyons Falls", "Constableville", "Turin", "Glenfield", "Martinsburg", "Beaver Falls"]
+    },
+    {
+      "name": "Jefferson County",
+      "towns": ["Watertown", "Carthage", "Fort Drum", "Black River", "Evans Mills", "Dexter", "Adams", "Sackets Harbor", "Clayton", "Alexandria Bay", "Cape Vincent", "Theresa"]
+    }
+  ]
+}

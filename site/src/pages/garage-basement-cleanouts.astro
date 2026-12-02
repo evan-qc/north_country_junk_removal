@@ -1,0 +1,87 @@
+---
+import ServiceLayout, { type ServicePageProps } from '../layouts/ServiceLayout.astro';
+
+const page: ServicePageProps = {
+  slug: 'garage-basement-cleanouts',
+  title: 'Garage & Basement Cleanouts | North Country Junk Removal',
+  description:
+    'Garage and basement cleanouts in Lewis and Jefferson Counties, NY. Tools, boxes, and scrap metal sorted for reuse and recycling. Text photos for a free quote.',
+  h1: 'Garage & Basement Cleanouts',
+  serviceType: 'Garage and basement cleanout',
+  emailSubject: 'Garage or basement cleanout inquiry',
+  intro: [
+    'We clear out garages, basements, attics, and sheds across Lewis and Jefferson Counties. Old tools, furniture, boxes, and scrap metal get sorted, so usable things are resold or donated and metal is recycled, with only true junk going to the landfill.',
+    'Do one corner or the whole space. Text us a few photos and we\'ll send a firm quote, then do all the carrying, including up narrow basement stairs and out of crowded attics.',
+  ],
+  takeIntro: 'The usual suspects in a North Country garage or basement:',
+  take: [
+    'Old furniture, boxes, and storage bins',
+    'Tools, workbenches, and metal shelving',
+    'Exercise equipment',
+    'Bikes, sleds, skis, and sports gear',
+    'Lawn mowers and snowblowers, with the gas and oil drained',
+    'Scrap metal: pipe, wire, old fencing, and car parts',
+    'Old TVs and electronics, always recycled',
+    'Carpet, padding, and water-damaged items from a wet basement',
+  ],
+  steps: [
+    {
+      title: 'Snap a few photos',
+      text: 'Wide shots of the space are perfect. Tell us about stairs or a narrow bulkhead door.',
+      icon: 'camera',
+    },
+    {
+      title: 'Get a firm quote',
+      text: 'We price the whole job before starting. Want to keep some things? Mark them and we\'ll work around them.',
+      icon: 'quote',
+    },
+    {
+      title: 'We load, sort, and sweep',
+      text: 'We carry everything out, sweep up, and sort the load for resale, donation, and recycling.',
+      icon: 'box',
+    },
+  ],
+  whereItGoes: [
+    'Garages and basements are full of things other people are looking for: hand tools, shelving, bikes, sleds, and fishing gear. Anything usable is resold or donated. <mark class="placeholder">[PLACEHOLDER: partner names]</mark>',
+    'Metal is the other big category. Old pipe, fencing, broken mowers, and metal shelving go to scrap metal recycling. TVs and other electronics go to an electronics recycler, since New York law keeps them out of the landfill. Dry cardboard is recycled. What\'s left, like broken plastic and moldy boxes, goes to the landfill in Rodman.',
+  ],
+  townsText:
+    'We clear basements in older village homes in Lyons Falls, Port Leyden, and Castorland, and garages and pole sheds out in Dexter, Evans Mills, and Sackets Harbor. Anywhere in the two counties is fair game.',
+  faq: [
+    {
+      q: 'Can I keep some things and have you take the rest?',
+      a: 'Yes. Point out what stays, or put a strip of tape on it, and we\'ll work around it. We take the rest.',
+    },
+    {
+      q: 'Can you take an old lawn mower or snowblower?',
+      a: 'Yes, as long as the gas and oil are drained first. Engines and metal decks get recycled as scrap metal.',
+    },
+    {
+      q: 'Do you take paint cans from the garage?',
+      a: 'No. Paint, solvents, and other chemicals can\'t go on our truck. Your county solid waste office can tell you about household hazardous waste drop-off options.',
+    },
+    {
+      q: 'Can you clean out a flooded basement?',
+      a: 'Yes, once the water is gone. We haul out wet carpet, ruined boxes, and damaged furniture so you can dry the space and start repairs.',
+    },
+    {
+      q: 'How much does a garage or basement cleanout cost?',
+      a: 'It depends on how much there is, the stairs and access, and how much can be resold or recycled. Text photos for a firm quote.',
+    },
+  ],
+  related: ['furniture-removal', 'appliance-removal', 'estate-cleanouts'],
+  guides: [{ href: '/guides/lewis-county-transfer-station-fees/', title: 'Lewis County transfer station fees' }],
+};
+---
+<ServiceLayout {...page}>
+  <section class="section" aria-labelledby="flood-heading">
+    <div class="container prose">
+      <h2 id="flood-heading">Wet basement after the thaw?</h2>
+      <p>
+        Spring snowmelt and heavy rain put water in plenty of North Country basements. Once the water is out, we can
+        haul away soaked carpet, ruined cardboard boxes, and damaged furniture, so you can dry the space and get on with
+        repairs. Send photos and we'll tell you what we can take.
+      </p>
+    </div>
+  </section>
+</ServiceLayout>

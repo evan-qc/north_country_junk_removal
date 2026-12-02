@@ -1,0 +1,103 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+import StepList from '../components/StepList.astro';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+
+const factors = [
+  {
+    icon: 'truck',
+    title: 'How much space it takes in the trailer',
+    text: 'Volume is the biggest factor. One recliner takes a corner of the trailer; a full basement can take several loads. Photos help us estimate it closely.',
+  },
+  {
+    icon: 'stairs',
+    title: 'Labor, stairs, and access',
+    text: 'A couch on the porch is quicker than the same couch in a third-floor apartment. Stairs, tight turns, long carries, and seasonal camp roads all add time.',
+  },
+  {
+    icon: 'tag',
+    title: 'What kind of items they are',
+    text: 'Some things cost more to handle properly. Fridges and freezers need their refrigerant recovered, and mattresses carry landfill disposal fees.',
+  },
+  {
+    icon: 'recycle',
+    title: 'What can be resold or recycled',
+    text: 'Things that can be resold, donated, or scrapped cost less to deal with than things headed for the landfill, and that shows up in your quote.',
+  },
+];
+---
+<InfoLayout
+  title="How Junk Removal Pricing Works | North Country Junk Removal"
+  description="How junk removal pricing works in Lewis and Jefferson Counties, NY: what affects your price and how you get a firm quote before work starts. Text us a photo."
+  path="/how-we-price/"
+  h1="How We Price Your Job"
+  crumbName="How We Price"
+  lead="Every job is different, so we don't post a price list. Instead, you send a photo and get a firm quote for your exact job, before we lift anything."
+  ctaHeading="Get your firm quote"
+  ctaText="Send a photo of what needs to go and we'll text back a firm price, usually within a few hours."
+>
+  <section class="section" aria-labelledby="factors-heading">
+    <div class="container">
+      <h2 id="factors-heading">What goes into your price</h2>
+      <p class="prose">Four things decide what a job costs. We'll tell you which ones matter for yours.</p>
+      <ul class="card-grid">
+        {
+          factors.map((f) => (
+            <li>
+              <div class="card">
+                <Icon name={f.icon} size={28} />
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="process-heading">
+    <div class="container">
+      <h2 id="process-heading">How you get a quote</h2>
+      <StepList
+        steps={[
+          {
+            title: 'Send photos',
+            text: 'Text photos to our number or use the quote form. Add your town, any stairs, and when you want it gone.',
+            icon: 'camera',
+          },
+          {
+            title: 'Get a firm quote',
+            text: 'We reply with one price for the whole job. If something is unclear from the photos, we ask before we quote.',
+            icon: 'quote',
+          },
+          {
+            title: 'Confirm before we start',
+            text: 'When we arrive, we look over the job with you and confirm the price before anything is loaded.',
+            icon: 'check',
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="promise-heading">
+    <div class="container prose">
+      <h2 id="promise-heading">Our pricing promises</h2>
+      <ul class="check-list">
+        <li>The quote is free, and there's no obligation to book.</li>
+        <li>The price we confirm before starting is the price you pay.</li>
+        <li>If there's more on site than the photos showed, we tell you the new price before we load the extra, and you decide.</li>
+        <li>No hidden fuel charges, dump fees, or "extra" line items added afterward.</li>
+      </ul>
+      <p><Placeholder text="confirm these pricing promises" /></p>
+      <h2>Why no price list?</h2>
+      <p>
+        A price list would force us to guess high to cover every situation. A free photo quote lets us price your
+        actual job, which is usually fairer for you. It also lets us spot items we can resell or donate, which can bring
+        the cost down.
+      </p>
+    </div>
+  </section>
+</InfoLayout>

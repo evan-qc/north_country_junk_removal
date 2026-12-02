@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { resolveRelated } from '../../lib/related';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+  return jobs.map((j) => ({ params: { slug: j.id }, props: { job: j } }));
+}
+const { job } = Astro.props;
+const { Content } = await render(job);
+const related = await resolveRelated(job.data.service ? [job.data.service] : []);
+---
+<ArticleLayout
+  title={job.data.title}
+  pageTitle={`${job.data.seoTitle ?? job.data.title} | North Country Junk Removal`}
+  description={job.data.description}
+  path={`/jobs/${job.id}/`}
+  section={{ name: 'Recent Jobs', path: '/jobs/' }}
+  datePublished={job.data.date}
+  dateModified={job.data.date}
+  dateLabel="Job date"
+  place={`${job.data.town}, ${job.data.county}, NY`}
+  image={job.data.photos[0]?.src.src}
+  related={related}
+>
+  <ul class="job-stats">
+    <li><strong>{job.data.loads}</strong> {job.data.loads === 1 ? 'load' : 'loads'}</li>
+    <li><strong>{job.data.percentDiverted}%</strong> kept out of the landfill</li>
+  </ul>
+  <Content />
+  {
+    job.data.photos.length > 0 && (
+      <div class="job-photos">
+        {job.data.photos.map((p, i) => (
+          <Image src={p.src} alt={p.alt} width={1200} loading={i === 0 ? 'eager' : 'lazy'} />
+        ))}
+      </div>
+    )
+  }
+</ArticleLayout>
+<style>
+  .job-stats {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--s4);
+    flex-wrap: wrap;
+  }
+  .job-stats li {
+    margin: 0;
+  }
+  .job-photos {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s4);
+  }
+  .job-photos img {
+    border-radius: var(--radius);
+    width: 100%;
+    height: auto;
+  }
+</style>

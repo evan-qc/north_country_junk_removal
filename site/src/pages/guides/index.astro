@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import CollectionLayout from '../../layouts/CollectionLayout.astro';
+import { formatDate, isoDate } from '../../lib/site';
+
+const guides = (await getCollection('guides')).sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf());
+---
+<CollectionLayout
+  title="Disposal Guides, Lewis & Jefferson | North Country Junk Removal"
+  description="Local disposal guides for Lewis and Jefferson Counties, NY: transfer station fees, mattresses, fridges, and more. Need a hand? Text us a photo for a quote."
+  path="/guides/"
+  h1="Local Disposal Guides"
+  crumbName="Guides"
+  intro="Plain answers about getting rid of things in Lewis and Jefferson Counties, whether you haul it yourself or want us to."
+>
+  <ul class="card-grid">
+    {
+      guides.map((g) => (
+        <li>
+          <article class="card">
+            <h2 class="card-title">
+              <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+            </h2>
+            <p class="muted card-meta">
+              Updated <time datetime={isoDate(g.data.updated)}>{formatDate(g.data.updated)}</time> · {g.data.county === 'Both' ? 'Lewis & Jefferson Counties' : g.data.county}
+            </p>
+            <p>{g.data.description}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</CollectionLayout>
+<style>
+  .card-title {
+    font-size: 1.2rem;
+  }
+  .card-meta {
+    font-size: 0.9rem;
+    margin-bottom: var(--s1);
+  }
+</style>

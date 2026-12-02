@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import type { ServiceSummary } from '../lib/site';
+interface Props {
+  service: ServiceSummary;
+  headingLevel?: 'h2' | 'h3';
+}
+const { service, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<article class="card service-card">
+  <span class="service-card__icon"><Icon name={service.icon} size={28} /></span>
+  <H><a href={`/${service.slug}/`}>{service.name}</a></H>
+  <p>{service.short}</p>
+</article>
+<style>
+  .service-card {
+    position: relative;
+  }
+  .service-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--color-ice);
+    color: var(--color-navy);
+    margin-bottom: var(--s2);
+  }
+  .service-card a {
+    text-decoration: none;
+  }
+  .service-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .service-card:hover {
+    border-color: var(--color-navy);
+  }
+  .service-card:hover a {
+    text-decoration: underline;
+  }
+  .service-card:focus-within {
+    outline: var(--focus);
+    outline-offset: 3px;
+  }
+  .service-card a:focus-visible {
+    outline: none;
+  }
+</style>

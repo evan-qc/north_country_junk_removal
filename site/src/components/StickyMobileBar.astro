@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { smsHref } from '../lib/site';
+---
+<div class="sticky-bar" aria-label="Quick contact">
+  <a href={smsHref} class="btn btn--light" data-event="sms_click"><Icon name="sms" size={20} /> Text Us</a>
+  <a href="/get-a-quote/" class="btn btn--primary">Get a Quote</a>
+</div>
+<style>
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s1);
+    padding: var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));
+    background: var(--color-navy);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.2);
+  }
+  .sticky-bar .btn {
+    width: 100%;
+  }
+  @media (min-width: 900px) {
+    .sticky-bar {
+      display: none;
+    }
+  }
+</style>

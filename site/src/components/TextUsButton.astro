@@ -1,0 +1,15 @@
+---
+/** sms: link with the number visible next to the icon. */
+import Icon from './Icon.astro';
+import { phoneDisplay, smsHref } from '../lib/site';
+interface Props {
+  variant?: 'secondary' | 'light' | 'primary';
+  class?: string;
+  label?: string;
+}
+const { variant = 'secondary', class: className, label = 'Text Us' } = Astro.props;
+---
+<a href={smsHref} class:list={['btn', `btn--${variant}`, 'btn--text-us', className]} data-event="sms_click">
+  <Icon name="sms" size={20} />
+  <span>{label} <span class="btn__num">{phoneDisplay}</span></span>
+</a>

@@ -1,0 +1,48 @@
+---
+/**
+ * Emits every head tag for a page. Pages cannot render without a title,
+ * description, and path, so none can ship without a unique title,
+ * description, canonical URL, and structured data.
+ */
+import { absoluteUrl, BUSINESS_NAME } from '../lib/site';
+import { localBusiness } from '../lib/schema';
+
+export interface SEOProps {
+  title: string;
+  description: string;
+  /** Site path with trailing slash, e.g. "/furniture-removal/". */
+  path: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+type Props = SEOProps;
+const { title, description, path, ogImage = '/og/default.png', ogType = 'website', noindex = false, jsonLd = [] } =
+  Astro.props;
+
+const canonical = absoluteUrl(path);
+const image = absoluteUrl(ogImage);
+const graph = [localBusiness(), ...jsonLd];
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
+
+<meta property="og:site_name" content={BUSINESS_NAME} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content={ogType} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${BUSINESS_NAME}: Skip the Landfill`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+{graph.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}

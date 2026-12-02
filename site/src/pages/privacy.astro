@@ -1,0 +1,83 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+import { phoneDisplay, smsHref, mailtoLink, BUSINESS_NAME } from '../lib/site';
+import business from '../data/business.json';
+const effective = 'December 1, 2026';
+---
+<InfoLayout
+  title="Privacy & Texting Terms | North Country Junk Removal"
+  description="Privacy and texting terms for junk removal in Lewis and Jefferson Counties, NY: what we collect, how texting works, and how to opt out. Text us with questions."
+  path="/privacy/"
+  h1="Privacy & Texting Terms"
+  crumbName="Privacy & Texting Terms"
+  lead={`Effective ${effective}. This page explains what ${BUSINESS_NAME} collects, how we use it, and how our text messaging works.`}
+  emailSubject="Privacy question"
+  showCta={false}
+>
+  <section class="section">
+    <div class="container prose">
+      <h2>What we collect</h2>
+      <p>When you ask for a quote by text or through our website form, we collect only what we need to give you a price and do the job:</p>
+      <ul>
+        <li>Your name and mobile number</li>
+        <li>Your town</li>
+        <li>A description of what needs to go, the job type, timing, and access (such as stairs)</li>
+        <li>Photos you choose to send</li>
+        <li>Whether you agreed to receive texts about your quote</li>
+        <li>Basic technical details sent with the form, such as the page you were on and your approximate country, used to stop spam</li>
+      </ul>
+      <p>We don't sell your information, and we don't use it for anything other than quoting and doing your job.</p>
+
+      <h2>How we store and delete it</h2>
+      <p>
+        Quote requests and photos are stored in private, access-controlled cloud storage. Photos are never posted
+        publicly, and they can only be viewed through secure links that expire. We keep quote requests and photos for
+        18 months, then delete them automatically. Want yours deleted sooner? Text or email us and we'll do it.
+      </p>
+      <p>
+        We use a few trusted service providers to run the business: Cloudflare (website security, spam protection, and
+        storage), Twilio (text messaging), and Zapier (sending a copy of each quote request to our own email inbox). They
+        handle your information only to provide those services to us.
+      </p>
+
+      <h2>Website analytics</h2>
+      <p>
+        We use Cloudflare Web Analytics to count page visits. It doesn't use cookies and doesn't track you across other
+        websites. We don't use Google Analytics, Facebook pixels, or advertising trackers.
+      </p>
+
+      <h2 id="texting">Texting terms</h2>
+      <p>
+        {BUSINESS_NAME} uses text messaging at {phoneDisplay} to answer questions, send quotes, and coordinate pickups.
+      </p>
+      <ul>
+        <li>
+          <strong>Consent:</strong> If you text us first, we'll reply to your messages. If you check the box on our quote
+          form ("Yes, text me about my quote from North Country Junk Removal. Msg &amp; data rates may apply. Msg frequency
+          varies. Reply STOP to opt out, HELP for help."), you agree to receive texts about your quote request.
+          Consent is not a condition of any purchase.
+        </li>
+        <li><strong>What we send:</strong> Quote confirmations, quotes, scheduling details, and replies to your questions. No marketing blasts.</li>
+        <li><strong>Message frequency:</strong> Varies with your request, typically a few messages per job.</li>
+        <li><strong>Cost:</strong> Msg &amp; data rates may apply.</li>
+        <li><strong>Opt out:</strong> Reply <strong>STOP</strong> at any time to stop receiving texts. You'll get one message confirming you've opted out. Reply <strong>START</strong> to opt back in.</li>
+        <li><strong>Help:</strong> Reply <strong>HELP</strong> for help, or <a href={mailtoLink('Texting help')}>email us</a>.</li>
+        <li>Carriers are not liable for delayed or undelivered messages.</li>
+      </ul>
+      <p>
+        No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.
+        Text messaging opt-in data and consent are never shared with any third party.
+      </p>
+
+      <h2>Calls</h2>
+      <p>Our number is for texting. Calls aren't answered; text us instead and we'll get right back to you.</p>
+
+      <h2>Contact us</h2>
+      <p>
+        Questions about this page or your information? Text <a href={smsHref} data-event="sms_click">{phoneDisplay}</a>
+        or <a href={mailtoLink('Privacy question')}>email us</a> at {business.email}.
+      </p>
+      <p>We may update this page. When we do, we'll change the effective date at the top.</p>
+    </div>
+  </section>
+</InfoLayout>

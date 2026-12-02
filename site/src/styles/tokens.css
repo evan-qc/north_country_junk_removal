@@ -1,0 +1,45 @@
+/*
+ * Design tokens. Navy and ice were sampled from the supplied logo artwork
+ * (median pixel values). Re-sample from the final logo SVG when it arrives.
+ * Contrast (WCAG): white on --color-orange-dark 5.1:1; ice on navy 15.3:1;
+ * --color-orange on navy 5.0:1 (accent text on navy only); muted on white 7.8:1.
+ */
+:root {
+  --color-navy: #031c54;
+  --color-navy-2: #0b2a6b;
+  --color-ice: #edfbfe;
+  --color-ice-2: #d9f0f8;
+  --color-orange: #e8691e;
+  --color-orange-dark: #b84d0e;
+  --color-orange-darker: #963e0b;
+  --color-ink: #1a1f2b;
+  --color-muted: #4a5263;
+  --color-paper: #ffffff;
+  --color-line: #c9d3e3;
+  --color-placeholder-bg: #fff3c4;
+  --color-placeholder-ink: #5a3a00;
+  --color-photo-ph: #e3e7ee;
+  --color-success: #1d6b3a;
+  --color-error: #a3261b;
+
+  --font-heading: 'Montserrat', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --radius: 10px;
+  --space-unit: 8px;
+  --s1: calc(var(--space-unit) * 1);
+  --s2: calc(var(--space-unit) * 2);
+  --s3: calc(var(--space-unit) * 3);
+  --s4: calc(var(--space-unit) * 4);
+  --s5: calc(var(--space-unit) * 5);
+  --s6: calc(var(--space-unit) * 6);
+  --s8: calc(var(--space-unit) * 8);
+  --s10: calc(var(--space-unit) * 10);
+  --s12: calc(var(--space-unit) * 12);
+
+  --container: 1120px;
+  --measure: 68ch;
+  --tap: 48px;
+  --shadow: 0 1px 2px rgb(3 28 84 / 0.08), 0 4px 14px rgb(3 28 84 / 0.08);
+  --focus: 3px solid var(--color-orange);
+}

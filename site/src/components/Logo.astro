@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import badge from '../assets/brand/logo-badge.png';
+interface Props {
+  size?: number;
+  class?: string;
+  /** Show the wordmark text beside the badge (horizontal lockup). */
+  wordmark?: boolean;
+  loading?: 'eager' | 'lazy';
+}
+const { size = 56, class: className, wordmark = true, loading = 'eager' } = Astro.props;
+---
+<span class:list={['logo', className]}>
+  <Image
+    src={badge}
+    width={size}
+    height={size}
+    densities={[1, 2]}
+    alt={wordmark ? '' : 'North Country Junk Removal'}
+    loading={loading}
+    decoding="async"
+    class="logo__badge"
+  />
+  {
+    wordmark && (
+      <span class="logo__word">
+        <span>North Country</span>
+        <span>Junk Removal</span>
+      </span>
+    )
+  }
+</span>
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo__badge {
+    flex: none;
+    border-radius: 50%;
+  }
+  .logo__word {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    font-size: 0.95rem;
+  }
+</style>

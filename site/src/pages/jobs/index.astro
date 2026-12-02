@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import CollectionLayout from '../../layouts/CollectionLayout.astro';
+import { formatDate, isoDate } from '../../lib/site';
+
+const jobs = (await getCollection('jobs')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<CollectionLayout
+  title="Recent Jobs | North Country Junk Removal"
+  description="Recent junk removal and cleanout jobs across Lewis and Jefferson Counties, NY, with how much we kept out of the landfill. Text us a photo for a free quote."
+  path="/jobs/"
+  h1="Recent Jobs"
+  crumbName="Recent Jobs"
+  intro="Real jobs from around Lewis and Jefferson Counties: what we hauled, and how much of it skipped the landfill."
+>
+  {
+    jobs.length === 0 ? (
+      <div class="empty prose">
+        <h2>Our first job stories are on the way</h2>
+        <p>
+          We're a new local business, and we'll post real jobs here, with photos and how much we kept out of the
+          landfill, as we finish them. In the meantime, see <a href="/where-it-goes/">where your stuff goes</a> or read
+          our <a href="/guides/">local disposal guides</a>.
+        </p>
+      </div>
+    ) : (
+      <ul class="card-grid">
+        {jobs.map((j) => (
+          <li>
+            <article class="card">
+              {j.data.photos[0] && (
+                <Image
+                  src={j.data.photos[0].src}
+                  alt={j.data.photos[0].alt}
+                  width={640}
+                  loading="lazy"
+                  class="job-thumb"
+                />
+              )}
+              <h2 class="card-title">
+                <a href={`/jobs/${j.id}/`}>{j.data.title}</a>
+              </h2>
+              <p class="muted card-meta">
+                <time datetime={isoDate(j.data.date)}>{formatDate(j.data.date)}</time> · {j.data.town}, NY ·{' '}
+                {j.data.percentDiverted}% diverted
+              </p>
+              <p>{j.data.description}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</CollectionLayout>
+<style>
+  .card-title {
+    font-size: 1.2rem;
+  }
+  .card-meta {
+    font-size: 0.9rem;
+    margin-bottom: var(--s1);
+  }
+  .job-thumb {
+    border-radius: 6px;
+    margin-bottom: var(--s2);
+    width: 100%;
+    height: auto;
+  }
+  .empty {
+    background: var(--color-ice);
+    border-radius: var(--radius);
+    padding: var(--s4);
+  }
+</style>

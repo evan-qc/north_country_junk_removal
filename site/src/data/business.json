@@ -1,0 +1,20 @@
+{
+  "name": "North Country Junk Removal",
+  "tagline": "Skip the Landfill",
+  "displayPhone": "(315) 617-1444",
+  "e164Phone": "+13156171444",
+  "textOnly": true,
+  "email": "hello@skipthelandfill.com",
+  "url": "https://skipthelandfill.com",
+  "logo": {
+    "badge": "/brand/logo-badge.png",
+    "badgeSvg": "/brand/logo-badge.svg",
+    "horizontalSvg": "/brand/logo-horizontal.svg",
+    "monoSvg": "/brand/logo-mono.svg"
+  },
+  "social": {
+    "googleBusinessProfile": "",
+    "facebook": "https://www.facebook.com/people/North-Country-Junk-Removal/61597167778433/"
+  },
+  "hours": "[PLACEHOLDER: hours, e.g. Texts answered 7 AM to 8 PM, 7 days a week]"
+}

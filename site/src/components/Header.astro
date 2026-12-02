@@ -1,0 +1,323 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { services, phoneDisplay, smsHref } from '../lib/site';
+
+const current = Astro.url.pathname;
+const isCurrent = (href: string) => (current === href ? 'page' : undefined);
+const inServices = services.some((s) => current === `/${s.slug}/`);
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a href="/" class="site-header__home" aria-label="North Country Junk Removal home">
+      <Logo size={52} />
+    </a>
+
+    <div class="site-header__mobile-actions">
+      <a href={smsHref} class="icon-btn" data-event="sms_click">
+        <Icon name="sms" size={24} />
+        <span class="visually-hidden">Text us at {phoneDisplay}</span>
+      </a>
+      <button
+        type="button"
+        class="icon-btn"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <Icon name="menu" size={26} class="icon-open" />
+        <Icon name="close" size={26} class="icon-close" />
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li class="site-nav__item has-sub">
+          <button
+            type="button"
+            class:list={['site-nav__link', 'site-nav__toggle', { 'is-active': inServices }]}
+            id="services-toggle"
+            aria-expanded="false"
+            aria-controls="services-menu"
+          >
+            Services <Icon name="chevron" size={18} />
+          </button>
+          <ul id="services-menu" class="subnav">
+            {
+              services.map((s) => (
+                <li>
+                  <a href={`/${s.slug}/`} aria-current={isCurrent(`/${s.slug}/`)}>
+                    <Icon name={s.icon} size={20} />
+                    {s.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" href="/service-area/" aria-current={isCurrent('/service-area/')}>Service Area</a>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" href="/where-it-goes/" aria-current={isCurrent('/where-it-goes/')}>Where It Goes</a>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" href="/how-we-price/" aria-current={isCurrent('/how-we-price/')}>How We Price</a>
+        </li>
+        <li class="site-nav__item site-nav__item--cta">
+          <a class="btn btn--primary" href="/get-a-quote/" aria-current={isCurrent('/get-a-quote/')}>Get a Quote</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+  const subBtn = document.getElementById('services-toggle');
+
+  function setMenu(open: boolean) {
+    menuBtn?.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+  }
+  function setSub(open: boolean) {
+    subBtn?.setAttribute('aria-expanded', String(open));
+  }
+
+  menuBtn?.addEventListener('click', () => {
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  subBtn?.addEventListener('click', () => {
+    setSub(subBtn.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (subBtn?.getAttribute('aria-expanded') === 'true') {
+      setSub(false);
+      subBtn.focus();
+    } else if (menuBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+
+  // Close the desktop dropdown when focus or a click leaves it.
+  const subItem = subBtn?.closest('.has-sub');
+  subItem?.addEventListener('focusout', (e) => {
+    const next = (e as FocusEvent).relatedTarget as Node | null;
+    if (!next || !subItem.contains(next)) setSub(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (subItem && !subItem.contains(e.target as Node)) setSub(false);
+  });
+</script>
+
+<style>
+  .site-header {
+    background: var(--color-navy);
+    color: var(--color-ice);
+    position: relative;
+    z-index: 20;
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    min-height: 72px;
+    padding-block: var(--s1);
+  }
+  .site-header__home {
+    color: var(--color-ice);
+    text-decoration: none;
+    border-radius: 999px;
+  }
+  .site-header__home:hover {
+    color: var(--color-paper);
+  }
+  .site-header__mobile-actions {
+    display: flex;
+    gap: var(--s1);
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius);
+    border: 2px solid rgb(237 251 254 / 0.5);
+    background: transparent;
+    color: var(--color-ice);
+    cursor: pointer;
+    padding: 0;
+  }
+  .icon-btn:hover {
+    color: var(--color-paper);
+    border-color: var(--color-ice);
+  }
+  #menu-toggle .icon-close {
+    display: none;
+  }
+  #menu-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+  #menu-toggle[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  .site-nav {
+    display: none;
+  }
+  .site-nav.is-open {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--color-navy);
+    border-top: 1px solid rgb(237 251 254 / 0.2);
+    padding: var(--s2) var(--s2) var(--s3);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.25);
+  }
+  .site-nav__list,
+  .subnav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav__list li + li {
+    margin-top: 0;
+  }
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: var(--tap);
+    padding: 0 var(--s1);
+    color: var(--color-ice);
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+  .site-nav__link:hover,
+  .site-nav__link[aria-current='page'],
+  .site-nav__link.is-active {
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-decoration-color: var(--color-orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .site-nav__toggle .icon {
+    transition: transform 0.15s;
+  }
+  .site-nav__toggle[aria-expanded='true'] .icon {
+    transform: rotate(180deg);
+  }
+  /* Mobile: services list always visible inside the open menu */
+  .subnav {
+    padding-left: var(--s2);
+  }
+  .site-nav__toggle {
+    pointer-events: none;
+  }
+  .subnav a {
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    min-height: var(--tap);
+    padding: 0 var(--s1);
+    color: var(--color-ice);
+    text-decoration: none;
+  }
+  .subnav a:hover,
+  .subnav a[aria-current='page'] {
+    color: var(--color-paper);
+    text-decoration: underline;
+  }
+  .subnav .icon {
+    flex: none;
+  }
+  .site-nav__item--cta {
+    margin-top: var(--s2);
+  }
+  .site-nav__item--cta .btn {
+    width: 100%;
+  }
+
+  @media (max-width: 899px) {
+    .site-nav__toggle .icon {
+      display: none;
+    }
+    .site-nav__toggle {
+      color: var(--color-ice);
+      opacity: 0.85;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .site-header__mobile-actions {
+      display: none;
+    }
+    .site-nav,
+    .site-nav.is-open {
+      display: block;
+      position: static;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: none;
+    }
+    .site-nav__list {
+      display: flex;
+      align-items: center;
+      gap: var(--s1);
+    }
+    .site-nav__link {
+      width: auto;
+    }
+    .site-nav__toggle {
+      pointer-events: auto;
+    }
+    .has-sub {
+      position: relative;
+    }
+    .subnav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 290px;
+      background: var(--color-paper);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgb(3 28 84 / 0.25);
+      padding: var(--s1);
+    }
+    .site-nav__toggle[aria-expanded='true'] + .subnav {
+      display: block;
+    }
+    .subnav a {
+      color: var(--color-navy);
+      border-radius: 6px;
+    }
+    .subnav a:hover,
+    .subnav a[aria-current='page'] {
+      background: var(--color-ice);
+      color: var(--color-navy);
+    }
+    .site-nav__item--cta {
+      margin: 0 0 0 var(--s1);
+    }
+  }
+</style>

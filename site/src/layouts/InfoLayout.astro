@@ -1,0 +1,41 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTASection from '../components/CTASection.astro';
+import { breadcrumbSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  crumbName: string;
+  lead?: string;
+  emailSubject?: string;
+  showCta?: boolean;
+  ctaHeading?: string;
+  ctaText?: string;
+}
+const p = Astro.props;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: p.crumbName, path: p.path },
+];
+---
+<BaseLayout
+  title={p.title}
+  description={p.description}
+  path={p.path}
+  emailSubject={p.emailSubject}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{p.h1}</h1>
+      {p.lead && <p class="lead" set:html={p.lead} />}
+    </div>
+  </div>
+  <slot />
+  {p.showCta !== false && <CTASection heading={p.ctaHeading} text={p.ctaText} />}
+</BaseLayout>

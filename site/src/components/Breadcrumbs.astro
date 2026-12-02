@@ -1,0 +1,47 @@
+---
+import type { Crumb } from '../lib/schema';
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {
+      crumbs.map((c, i) => (
+        <li>
+          {i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<style>
+  .breadcrumbs {
+    font-size: 0.9rem;
+    margin-bottom: var(--s2);
+  }
+  .breadcrumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .breadcrumbs li + li {
+    margin-top: 0;
+  }
+  .breadcrumbs li + li::before {
+    content: '/';
+    margin: 0 0.5em;
+    color: var(--color-muted);
+  }
+  .breadcrumbs a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+  .breadcrumbs [aria-current] {
+    color: var(--color-muted);
+  }
+</style>

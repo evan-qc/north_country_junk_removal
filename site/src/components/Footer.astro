@@ -1,0 +1,145 @@
+---
+import Logo from './Logo.astro';
+import { services, counties, phoneDisplay, smsHref, mailtoLink, BUSINESS_NAME, TAGLINE } from '../lib/site';
+import business from '../data/business.json';
+interface Props {
+  emailSubject?: string;
+}
+const { emailSubject = 'Website inquiry' } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo size={64} wordmark={false} loading="lazy" />
+      <p class="site-footer__name">{BUSINESS_NAME}</p>
+      <p class="site-footer__tagline">{TAGLINE}</p>
+      <p>
+        Text us: <a href={smsHref} data-event="sms_click">{phoneDisplay}</a><br />
+        <span class="site-footer__small">Text only. Send a photo and we'll send a quote.</span>
+      </p>
+      <p>
+        <a href={mailtoLink(emailSubject)}>Email us</a>
+        <span class="site-footer__small">({business.email})</span>
+      </p>
+      {
+        business.social.facebook && (
+          <p>
+            <a href={business.social.facebook} rel="noopener">North Country Junk Removal on Facebook</a>
+          </p>
+        )
+      }
+    </div>
+
+    <nav class="site-footer__col" aria-label="Services">
+      <h2 class="site-footer__heading">Services</h2>
+      <ul>
+        {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="Company">
+      <h2 class="site-footer__heading">Company</h2>
+      <ul>
+        <li><a href="/get-a-quote/">Get a Free Quote</a></li>
+        <li><a href="/how-we-price/">How We Price</a></li>
+        <li><a href="/where-it-goes/">Where Your Stuff Goes</a></li>
+        <li><a href="/service-area/">Service Area</a></li>
+        <li><a href="/guides/">Local Disposal Guides</a></li>
+        <li><a href="/jobs/">Recent Jobs</a></li>
+        <li><a href="/privacy/">Privacy &amp; Texting Terms</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Where we work</h2>
+      <p>
+        {counties.map((c) => c.name).join(' and ')}, New York: from {counties[0]!.towns[0]} and the Tug Hill to
+        {' '}{counties[1]!.towns[0]}, Fort Drum, and the 1000 Islands.
+      </p>
+      <p><a href="/service-area/">See every town we serve</a></p>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>&copy; {year} {BUSINESS_NAME}. All rights reserved.</p>
+    <p><a href="/privacy/">Privacy &amp; Texting Terms</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-navy);
+    color: var(--color-ice);
+    padding-top: var(--s6);
+    font-size: 1rem;
+  }
+  .site-footer a {
+    color: var(--color-ice);
+  }
+  .site-footer a:hover {
+    color: var(--color-paper);
+    text-decoration-color: var(--color-orange);
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: var(--s4);
+  }
+  @media (min-width: 700px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .site-footer__grid {
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+    }
+  }
+  .site-footer__name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin: var(--s2) 0 0;
+  }
+  .site-footer__tagline {
+    color: var(--color-orange);
+    font-weight: 600;
+    margin-bottom: var(--s2);
+  }
+  .site-footer__small {
+    font-size: 0.875rem;
+    opacity: 0.9;
+  }
+  .site-footer__heading {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ice);
+    margin-bottom: var(--s1);
+  }
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+  }
+  .site-footer li + li {
+    margin-top: 0;
+  }
+  .site-footer li a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s1) var(--s3);
+    border-top: 1px solid rgb(237 251 254 / 0.2);
+    margin-top: var(--s4);
+    padding-block: var(--s3);
+    font-size: 0.875rem;
+  }
+  .site-footer__bottom p {
+    margin: 0;
+  }
+</style>

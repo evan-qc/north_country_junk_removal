@@ -1,0 +1,104 @@
+---
+import ServiceLayout, { type ServicePageProps } from '../layouts/ServiceLayout.astro';
+
+const page: ServicePageProps = {
+  slug: 'camp-cleanouts',
+  title: 'Camp & Cottage Cleanouts | North Country Junk Removal',
+  description:
+    'Camp and cottage cleanouts in Lewis and Jefferson Counties, from Tug Hill to the 1000 Islands. Spring opening or fall closing. Text photos for a free quote.',
+  h1: 'Camp & Cottage Cleanouts',
+  serviceType: 'Camp and cottage cleanout',
+  emailSubject: 'Camp cleanout inquiry',
+  intro: [
+    'We clean out hunting camps, lake cottages, and seasonal places across Lewis and Jefferson Counties, from the Tug Hill and the Adirondack foothills to the 1000 Islands. Old furniture, mouse-chewed mattresses, and years of stored stuff get sorted, so usable things are reused and the rest is hauled off the right way.',
+    'Most camp owners aren\'t up there every week, so we can work from photos and a key or door code. Book around spring opening or fall closing and we\'ll fit it into the season.',
+  ],
+  takeIntro: 'Whatever the camp has collected over the years:',
+  take: [
+    'Old camp furniture, couches, and bunk beds',
+    'Mattresses, including ones mice or moisture have gotten into',
+    'Refrigerators, freezers, and stoves',
+    'Grills, once the propane tank is removed',
+    'Deck, dock-side, and lawn furniture',
+    'Old fishing gear, lanterns, and camp kitchen stuff',
+    'Scrap metal: bed frames, old roofing, and broken tools',
+    'Water-damaged boxes, carpet, and linens',
+  ],
+  steps: [
+    {
+      title: 'Send photos of the camp',
+      text: 'Tell us the road, whether it\'s seasonal, and how close a truck and trailer can get to the door.',
+      icon: 'camera',
+    },
+    {
+      title: 'Pick a date in the season',
+      text: 'We send a firm quote and set a date that fits your opening, closing, or sale.',
+      icon: 'clock',
+    },
+    {
+      title: 'We clear it out',
+      text: 'We haul it all away, sort it for reuse and recycling, and leave the place ready for the season.',
+      icon: 'cabin',
+    },
+  ],
+  whereItGoes: [
+    'Camp furniture tends to be sturdy, and a lot of it is worth saving. Solid wood tables, chairs, and bunk beds are resold or donated, and fishing gear, tools, and lanterns often find a new owner. <mark class="placeholder">[PLACEHOLDER: partner names]</mark>',
+    'Old fridges, stoves, and metal furniture go to scrap metal recycling, with refrigerant recovered by a certified technician before anything is scrapped. Mattresses that mice or moisture have ruined can\'t be reused, so they go to the landfill in Rodman along with the rest of the true junk.',
+  ],
+  townsText:
+    'On the Lewis County side we head up to camps around Glenfield, Turin, Constableville, and Port Leyden, plus the Adirondack foothills east of the Black River valley. In Jefferson County we cover Clayton, Alexandria Bay, Cape Vincent, and cottages along the St. Lawrence River and the Lake Ontario shore.',
+  faq: [
+    {
+      q: 'Do I have to be at camp when you come?',
+      a: 'No. Send photos ahead of time and leave a key or a door code. We\'ll text you when we\'re done.',
+    },
+    {
+      q: 'When is the best time for a camp cleanout?',
+      a: 'Late spring, once the roads dry out, and early fall, before snow closes some camp roads, are the most popular times. We work around your schedule and the road conditions.',
+    },
+    {
+      q: 'Can you get to a camp on a seasonal or rough road?',
+      a: 'Usually, yes. Tell us about the road and the last stretch to the door when you send photos, so we can plan the right setup.',
+    },
+    {
+      q: 'Do you take propane tanks from camp?',
+      a: 'No. Propane tanks need to go back to a propane dealer or a tank exchange. We\'ll gladly take the grill once the tank is off.',
+    },
+    {
+      q: 'How do you price a camp cleanout?',
+      a: 'By how much there is, how hard the camp is to reach, and how much can be reused or recycled. You get a firm quote up front.',
+    },
+  ],
+  related: ['furniture-removal', 'mattress-removal', 'appliance-removal'],
+  guides: [
+    { href: '/guides/how-to-get-rid-of-a-mattress-lewis-county/', title: 'How to get rid of a mattress in Lewis County' },
+    { href: '/guides/how-to-get-rid-of-an-old-refrigerator/', title: 'How to get rid of an old refrigerator' },
+  ],
+};
+---
+<ServiceLayout {...page}>
+  <section class="section" aria-labelledby="season-heading">
+    <div class="container prose">
+      <h2 id="season-heading">Timing it with the season</h2>
+      <h3>Spring opening</h3>
+      <p>
+        Once the roads firm up after mud season, it's a good time to clear out what the winter ruined: chewed-up
+        mattresses, water-stained furniture, and the fridge someone forgot to prop open. Tug Hill roads can stay soft
+        well into spring, so we'll watch conditions with you and pick a day the trailer can make it in.
+      </p>
+      <h3>Fall closing</h3>
+      <p>
+        Closing up camp is the time to get rid of anything you don't want sitting there all winter. Book early, because
+        once the snow flies on the Tug Hill and in the foothills, some camp roads aren't passable for a truck and trailer
+        until spring.
+      </p>
+      <h3>Selling the camp</h3>
+      <p>
+        We can empty a camp before it's listed, or after the sale so the new owners start fresh. Island cottages that
+        need a boat ride are a different job; text us and we'll talk it through. <mark class="placeholder"
+          >[PLACEHOLDER: confirm whether you take boat-access island jobs]</mark
+        >
+      </p>
+    </div>
+  </section>
+</ServiceLayout>

@@ -1,0 +1,117 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+import DiversionCounter from '../components/DiversionCounter.astro';
+import Placeholder from '../components/Placeholder.astro';
+import Icon from '../components/Icon.astro';
+
+const order = [
+  {
+    icon: 'tag',
+    title: '1. Reuse',
+    text: 'Furniture, tools, appliances, and household goods in good shape are resold, so they keep working in another home.',
+  },
+  {
+    icon: 'heart',
+    title: '2. Donate',
+    text: 'Clean, usable items that won\'t sell go to local organizations that put them to work helping people.',
+  },
+  {
+    icon: 'recycle',
+    title: '3. Recycle',
+    text: 'Metal goes to scrap recyclers, electronics to an electronics recycler, and clean cardboard to recycling. Refrigerant is recovered first.',
+  },
+  {
+    icon: 'landfill',
+    title: '4. Landfill, last',
+    text: 'Only what\'s truly worn out, broken, or unsafe to reuse goes to the regional landfill in Rodman.',
+  },
+];
+
+const partnerTypes = [
+  'Local thrift stores and resale shops',
+  'Churches, shelters, and groups that furnish homes for families in need',
+  'Scrap metal recyclers',
+  'An electronics recycler',
+  'A certified technician for refrigerant recovery',
+];
+---
+<InfoLayout
+  title="Where Your Stuff Goes | North Country Junk Removal"
+  description="Where your junk goes in Lewis and Jefferson Counties, NY: reuse first, then donation and recycling, with the landfill last. Text us a photo for a free quote."
+  path="/where-it-goes/"
+  h1="Where Your Stuff Goes"
+  crumbName="Where It Goes"
+  lead="Our tagline is our plan: skip the landfill. Every load we haul gets sorted, and only true junk ends up buried."
+>
+  <section class="section" aria-labelledby="mission-heading">
+    <div class="container prose">
+      <h2 id="mission-heading">Why we do it this way</h2>
+      <p>
+        A lot of what gets called junk still has years of use left in it. A solid oak dresser, a working washer, or a box
+        of good hand tools shouldn't end up under a few feet of dirt in Rodman when a neighbor down the road could use
+        it. Landfill space in the North Country is limited, and every load we keep out of it is a load that doesn't have
+        to be buried.
+      </p>
+      <p>
+        So we treat every job as a sorting job. That takes more time than dumping everything in one trip, and we think
+        it's worth it.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="order-heading">
+    <div class="container">
+      <h2 id="order-heading">The order we follow</h2>
+      <ol class="card-grid order-list">
+        {
+          order.map((o) => (
+            <li>
+              <div class="card">
+                <Icon name={o.icon} size={28} />
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--navy" aria-labelledby="count-heading">
+    <div class="container">
+      <h2 id="count-heading">Our running count</h2>
+      <DiversionCounter tone="navy" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="partners-heading">
+    <div class="container prose">
+      <h2 id="partners-heading">Who we work with</h2>
+      <p>We rely on local businesses and organizations to give your things a second life:</p>
+      <ul class="check-list">
+        {partnerTypes.map((p) => <li>{p}</li>)}
+      </ul>
+      <p><Placeholder text="partner names" /></p>
+      <h2>What we can't take</h2>
+      <p>
+        Paint, solvents, chemicals, propane tanks, asbestos, medical waste, and tires need special handling that we
+        aren't set up for. <Placeholder text="confirm list" /> Your county solid waste office can point you to drop-off
+        options for those.
+      </p>
+      <p>
+        Hauling a few things yourself? Our <a href="/guides/">local disposal guides</a> cover fees and options in Lewis
+        and Jefferson Counties.
+      </p>
+    </div>
+  </section>
+</InfoLayout>
+<style>
+  .order-list :global(.icon) {
+    color: var(--color-orange-dark);
+  }
+  .section--navy :global(.counter__label),
+  .section--navy :global(.counter__asof) {
+    color: var(--color-ice);
+  }
+</style>

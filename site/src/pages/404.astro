@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TextUsButton from '../components/TextUsButton.astro';
+import { services } from '../lib/site';
+---
+<BaseLayout
+  title="Page Not Found | North Country Junk Removal"
+  description="We couldn't find that page. North Country Junk Removal serves Lewis and Jefferson Counties, NY. Browse our services or text us a photo for a free quote."
+  path="/404/"
+  noindex
+>
+  <div class="page-head">
+    <div class="container">
+      <h1>We couldn't find that page</h1>
+      <p class="lead">The link may be old, or the page may have moved. Here's where to go next.</p>
+      <div class="btn-row">
+        <a href="/get-a-quote/" class="btn btn--primary">Get a Free Quote</a>
+        <TextUsButton />
+      </div>
+    </div>
+  </div>
+  <section class="section" aria-labelledby="svc-heading">
+    <div class="container">
+      <h2 id="svc-heading">Our services</h2>
+      <ul class="card-grid">
+        {services.map((s) => <li><ServiceCard service={s} /></li>)}
+      </ul>
+      <p><a href="/">Back to the home page</a></p>
+    </div>
+  </section>
+</BaseLayout>

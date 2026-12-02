@@ -1,0 +1,92 @@
+---
+import ServiceLayout, { type ServicePageProps } from '../layouts/ServiceLayout.astro';
+
+const page: ServicePageProps = {
+  slug: 'appliance-removal',
+  title: 'Appliance Removal, Lewis & Jefferson | North Country Junk Removal',
+  description:
+    'Appliance removal in Lewis and Jefferson Counties, NY. Fridges, washers, stoves, and water heaters hauled away and recycled as scrap. Text a photo for a quote.',
+  h1: 'Appliance Removal in the North Country',
+  serviceType: 'Appliance removal',
+  emailSubject: 'Appliance removal inquiry',
+  intro: [
+    'We remove old refrigerators, freezers, washers, dryers, stoves, dishwashers, and water heaters from homes and camps across Lewis and Jefferson Counties. Appliances are mostly steel, so nearly everything we haul gets recycled as scrap metal instead of buried in a landfill.',
+    'Text a photo and tell us where the appliance sits. We\'ll send a firm quote and carry it out, whether it\'s in a basement, a garage, or up a flight of stairs.',
+  ],
+  takeIntro: 'Large and small appliances, working or not:',
+  take: [
+    'Refrigerators, upright freezers, and chest freezers',
+    'Washers and dryers',
+    'Electric stoves, ranges, and wall ovens',
+    'Dishwashers and microwaves',
+    'Water heaters (drained)',
+    'Dehumidifiers and window air conditioners',
+    'Grills, with the propane tank removed',
+  ],
+  steps: [
+    {
+      title: 'Send a photo and the location',
+      text: 'Tell us if it\'s in a basement, upstairs, or out in the garage, and whether it\'s still hooked up.',
+      icon: 'camera',
+    },
+    {
+      title: 'Get a firm quote',
+      text: 'We price by the appliance and the access. Anything that holds refrigerant is handled separately, and we explain that up front.',
+      icon: 'quote',
+    },
+    {
+      title: 'We move it out safely',
+      text: 'We use an appliance dolly and straps, protect floors and door frames, and keep fridges upright so the sealed system stays intact.',
+      icon: 'truck',
+    },
+  ],
+  whereItGoes: [
+    'If a washer, dryer, or stove still runs and is clean, it deserves a second life. We try to resell or donate working appliances before anything gets scrapped. <mark class="placeholder">[PLACEHOLDER: partner names]</mark>',
+    'Everything else goes to scrap metal recycling. The steel, copper, and aluminum are separated and melted down into new metal, so an old washer becomes raw material instead of landfill.',
+    'Refrigerators, freezers, dehumidifiers, and window air conditioners hold refrigerant, which damages the ozone layer and warms the climate if it leaks. Federal rules require it to be recovered by a certified technician before the appliance is scrapped, and that happens with every unit we haul. <mark class="placeholder">[PLACEHOLDER: refrigerant recovery partner or technician]</mark>',
+  ],
+  townsText:
+    'Whether it\'s a dead chest freezer at a camp near Harrisville or a washer left behind in a Watertown rental, we\'ll come get it. Farmhouse basements in Lewis County and apartment stairwells in Jefferson County are both fine.',
+  faq: [
+    {
+      q: 'Do you take refrigerators and freezers?',
+      a: 'Yes. We keep them upright, and before they\'re scrapped, the refrigerant is recovered by a certified technician as federal rules require. Please empty them before we arrive.',
+    },
+    {
+      q: 'Do I need to disconnect the appliance first?',
+      a: 'Please have gas appliances disconnected and capped by a qualified person before we arrive. For washers, shut off the water and drain the hoses if you can. Electric appliances just need to be unplugged. If you\'re unsure, text us a photo of the hookup.',
+    },
+    {
+      q: 'Can you take an appliance that still works?',
+      a: 'Yes, and we\'d love to. If it\'s clean and working, we\'ll try to resell or donate it so it keeps running in someone else\'s home.',
+    },
+    {
+      q: 'Can you take a water heater?',
+      a: 'Yes. Please have it drained and the gas or power disconnected before pickup. Water heaters are mostly steel and get recycled as scrap metal.',
+    },
+    {
+      q: 'What does appliance removal cost?',
+      a: 'It depends on how many appliances there are, where they sit in the house, and whether they hold refrigerant. Text a photo and we\'ll send a firm quote.',
+    },
+  ],
+  related: ['garage-basement-cleanouts', 'estate-cleanouts', 'camp-cleanouts'],
+  guides: [
+    { href: '/guides/how-to-get-rid-of-an-old-refrigerator/', title: 'How to get rid of an old refrigerator' },
+    { href: '/guides/lewis-county-transfer-station-fees/', title: 'Lewis County transfer station fees' },
+  ],
+};
+---
+<ServiceLayout {...page}>
+  <section class="section" aria-labelledby="prep-heading">
+    <div class="container prose">
+      <h2 id="prep-heading">Before we arrive</h2>
+      <p>A few minutes of prep makes pickup quick and keeps your home clean:</p>
+      <ul class="check-list">
+        <li>Empty the fridge or freezer, and unplug a freezer a day early so it can defrost into towels.</li>
+        <li>Shut off the water to a washer or dishwasher and drain what you can from the hoses.</li>
+        <li>Have a qualified person disconnect and cap any gas line before we come.</li>
+        <li>Drain a water heater, or let us know if you'd like advice on how.</li>
+      </ul>
+    </div>
+  </section>
+</ServiceLayout>

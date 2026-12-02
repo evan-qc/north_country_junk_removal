@@ -1,0 +1,96 @@
+/* Shared component styles used across many pages. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  min-height: var(--tap);
+  padding: 10px 22px;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.btn--primary {
+  background: var(--color-orange-dark);
+  color: var(--color-paper);
+}
+.btn--primary:hover {
+  background: var(--color-orange-darker);
+  color: var(--color-paper);
+}
+.btn--secondary {
+  background: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+.btn--secondary:hover {
+  background: var(--color-navy);
+  color: var(--color-paper);
+}
+.btn--light {
+  background: var(--color-ice);
+  color: var(--color-navy);
+  border-color: var(--color-ice);
+}
+.btn--light:hover {
+  background: var(--color-paper);
+  color: var(--color-navy);
+}
+.btn__num {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+}
+@media (max-width: 480px) {
+  .btn-row .btn {
+    width: 100%;
+  }
+}
+
+.card-grid {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  list-style: none;
+  padding: 0;
+}
+.card-grid > li + li {
+  margin-top: 0;
+}
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: var(--s3);
+  box-shadow: var(--shadow);
+  height: 100%;
+}
+.card h3 {
+  margin-bottom: var(--s1);
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.page-head {
+  padding-top: var(--s2);
+  padding-bottom: var(--s4);
+  background: var(--color-ice);
+}
+.page-head h1 {
+  margin-bottom: var(--s2);
+}
+.page-head .lead {
+  max-width: var(--measure);
+}

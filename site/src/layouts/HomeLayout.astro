@@ -1,0 +1,182 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TextUsButton from '../components/TextUsButton.astro';
+import StepList from '../components/StepList.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import DiversionCounter from '../components/DiversionCounter.astro';
+import TownList from '../components/TownList.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<BaseLayout title={title} description={description} path="/">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">Lewis &amp; Jefferson Counties, NY</p>
+        <h1 id="hero-heading">Junk Removal That Skips the Landfill</h1>
+        <p class="lead hero__promise">
+          Send a photo, get a firm quote, and we haul it away. Then we resell, donate, or recycle everything we can.
+        </p>
+        <div class="btn-row">
+          <a href="/get-a-quote/" class="btn btn--primary">Get a Free Quote</a>
+          <TextUsButton variant="light" />
+        </div>
+        <ul class="hero__points">
+          <li><Icon name="check" size={20} /> Local, owner-run crew</li>
+          <li><Icon name="check" size={20} /> Firm quote before we start</li>
+          <li><Icon name="check" size={20} /> Reuse first, landfill last</li>
+        </ul>
+      </div>
+      <div class="hero__media">
+        <PhotoPlaceholder label="hero photo: our truck and trailer on a real job" width={1200} height={900} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-heading">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-heading">Three steps, and you never have to lift a thing</h2>
+      <StepList />
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="services-heading">
+    <div class="container">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-heading">What we haul</h2>
+      <p class="prose">
+        One couch or a whole house. If it fits in a pickup and trailer and isn't hazardous, we can probably take it.
+      </p>
+      <ul class="card-grid">
+        {
+          services.map((s) => (
+            <li>
+              <ServiceCard service={s} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--navy" aria-labelledby="mission-heading">
+    <div class="container mission">
+      <div>
+        <p class="eyebrow">Our mission</p>
+        <h2 id="mission-heading">Skip the landfill whenever we can</h2>
+        <p>
+          A lot of what people call junk still has life in it. Before anything goes to the landfill in Rodman, we ask
+          three questions: can someone use it, can someone else use it, and can the material be recycled? Only true
+          junk gets thrown away.
+        </p>
+        <p><a href="/where-it-goes/">See where your stuff goes</a></p>
+      </div>
+      <DiversionCounter tone="navy" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="area-heading">
+    <div class="container">
+      <p class="eyebrow">Service area</p>
+      <h2 id="area-heading">Serving Lewis and Jefferson Counties</h2>
+      <p class="prose">
+        From Tug Hill camps and Lowville farmhouses to Watertown apartments, Fort Drum moves, and 1000 Islands
+        cottages. If your town isn't listed, text us anyway; we often can.
+      </p>
+      <TownList showPlaceholder />
+      <p><a href="/service-area/">More about where we work</a></p>
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="reviews-heading">
+    <div class="container">
+      <p class="eyebrow">Reviews</p>
+      <h2 id="reviews-heading">What neighbors say</h2>
+      <p class="prose">
+        We're a new local business, and we'd rather show you real reviews than make them up. Customer reviews will
+        appear here as jobs are completed. <Placeholder text="first customer reviews from the Google Business Profile" />
+      </p>
+      <p><a href="/jobs/">See recent jobs</a> or read our <a href="/guides/">local disposal guides</a>.</p>
+    </div>
+  </section>
+
+  <CTASection heading="Got something that needs to go?" />
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--color-navy);
+    color: var(--color-ice);
+    padding-block: var(--s4) var(--s6);
+  }
+  .hero h1 {
+    color: var(--color-paper);
+  }
+  .hero__eyebrow {
+    color: var(--color-orange);
+  }
+  .hero__promise {
+    color: var(--color-ice);
+    max-width: 36ch;
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--s4);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      padding-block: var(--s8) var(--s10);
+    }
+    .hero__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--s6);
+    }
+  }
+  .hero__points {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
+    margin: 0;
+    font-weight: 600;
+  }
+  .hero__points li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .hero__points .icon {
+    color: var(--color-orange);
+  }
+  .mission {
+    display: grid;
+    gap: var(--s4);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .mission {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s8);
+    }
+  }
+  .mission p {
+    color: var(--color-ice);
+  }
+  .mission :global(.counter__label),
+  .mission :global(.counter__asof) {
+    color: var(--color-ice);
+  }
+</style>

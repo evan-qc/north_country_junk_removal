@@ -1,0 +1,8 @@
+---
+/** Visible owner-facing placeholder: renders "[PLACEHOLDER: …]". */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+<mark class="placeholder">[PLACEHOLDER: {text}]</mark>

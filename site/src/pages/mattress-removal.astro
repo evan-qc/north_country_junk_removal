@@ -1,0 +1,96 @@
+---
+import ServiceLayout, { type ServicePageProps } from '../layouts/ServiceLayout.astro';
+
+const page: ServicePageProps = {
+  slug: 'mattress-removal',
+  title: 'Mattress Removal, Lewis & Jefferson | North Country Junk Removal',
+  description:
+    'Mattress removal in Lewis and Jefferson Counties, NY. We carry out mattresses, box springs, and frames, and donate the clean ones. Text a photo for a quote.',
+  h1: 'Mattress Removal in the North Country',
+  serviceType: 'Mattress removal',
+  emailSubject: 'Mattress removal inquiry',
+  intro: [
+    'We pick up old mattresses, box springs, and bed frames from homes, apartments, and camps throughout Lewis and Jefferson Counties. Clean mattresses in good shape get donated, and the rest are disposed of properly, so you never have to strap one to the roof of your car.',
+    'Text us a photo and the size: twin, full, queen, or king. We\'ll send a firm quote and carry it out from any room, up or down the stairs.',
+  ],
+  takeIntro: 'Any size, any type, plus everything that holds it up:',
+  take: [
+    'Mattresses from twin to California king',
+    'Box springs and foundations',
+    'Memory foam, hybrid, and pillow-top mattresses',
+    'Futon and daybed mattresses',
+    'Crib and toddler mattresses',
+    'Metal bed frames, rails, and wooden headboards',
+    'Adjustable bed bases',
+    'Bunk beds and loft beds',
+  ],
+  steps: [
+    {
+      title: 'Text a photo and the size',
+      text: 'Tell us how many mattresses and box springs, and which floor they\'re on.',
+      icon: 'camera',
+    },
+    {
+      title: 'Get a firm quote',
+      text: 'We quote the whole pickup, frames and headboards included, before we come out.',
+      icon: 'quote',
+    },
+    {
+      title: 'We carry it out',
+      text: 'We take it from any room, protect walls and railings on the way down, and load it straight onto the trailer.',
+      icon: 'truck',
+    },
+  ],
+  whereItGoes: [
+    'A mattress that\'s clean, dry, and free of stains, tears, and pests can still give someone a good night\'s sleep. We check each one, and the ones that pass get donated to local groups that help furnish homes for families who need a bed. <mark class="placeholder">[PLACEHOLDER: partner names]</mark>',
+    'Most used mattresses don\'t pass, and that\'s okay. Those are disposed of properly at the landfill in Rodman. Before that, we pull out what we can: metal bed frames and rails go to scrap metal recycling, and solid wood headboards in good shape get resold or donated.',
+    'Hauling it yourself? Our <a href="/guides/how-to-get-rid-of-a-mattress-lewis-county/">guide to getting rid of a mattress in Lewis County</a> covers your local options.',
+  ],
+  townsText:
+    'From Watertown apartments and Fort Drum moves to camps up on the Tug Hill, a mattress pickup is a quick stop for us. Have a few other things to go? Add them to the same trip.',
+  faq: [
+    {
+      q: 'Can my old mattress be donated?',
+      a: 'Only if it\'s clean, dry, and free of stains, rips, and pests. We check every mattress, and the ones in good shape get donated. The others are disposed of properly.',
+    },
+    {
+      q: 'Do you take box springs and bed frames too?',
+      a: 'Yes. Box springs, metal frames, wooden headboards, and bed rails all come with us. Metal parts get recycled as scrap.',
+    },
+    {
+      q: 'Can you take a mattress with bed bugs?',
+      a: 'Please tell us before we come. A mattress with bed bugs can never be donated, and it needs to be sealed in plastic before it moves through your home so the bugs don\'t spread. We\'ll talk through the details when you text us.',
+    },
+    {
+      q: 'Do I have to bring the mattress outside?',
+      a: 'No. We carry it from any room, including upstairs bedrooms and finished basements.',
+    },
+    {
+      q: 'How much does mattress removal cost?',
+      a: 'It depends on how many pieces there are, how easy they are to reach, and whether anything can be donated. Text a photo for a firm quote.',
+    },
+  ],
+  related: ['furniture-removal', 'camp-cleanouts', 'estate-cleanouts'],
+  guides: [
+    { href: '/guides/how-to-get-rid-of-a-mattress-lewis-county/', title: 'How to get rid of a mattress in Lewis County' },
+    { href: '/guides/lewis-county-transfer-station-fees/', title: 'Lewis County transfer station fees' },
+  ],
+};
+---
+<ServiceLayout {...page}>
+  <section class="section" aria-labelledby="new-bed-heading">
+    <div class="container prose">
+      <h2 id="new-bed-heading">Getting a new bed delivered?</h2>
+      <p>
+        Plenty of stores either charge extra to haul away your old mattress or won't take it at all unless it's ready to
+        go the minute the delivery truck shows up. If a new mattress is on the way, we can pick up the old one a day
+        before or any time after, along with the box spring and frame you're replacing. Switching to a platform bed or
+        an adjustable base? We'll take the old frame and headboard too, and recycle the metal.
+      </p>
+      <p>
+        Clearing out a guest room, a kid's room after they move out, or a whole camp's worth of bunks? Send one photo
+        of everything together and we'll quote it as a single trip.
+      </p>
+    </div>
+  </section>
+</ServiceLayout>

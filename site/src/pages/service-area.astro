@@ -1,0 +1,56 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+import TownList from '../components/TownList.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { phoneDisplay, smsHref } from '../lib/site';
+---
+<InfoLayout
+  title="Service Area: Lewis & Jefferson, NY | North Country Junk Removal"
+  description="Junk removal and cleanouts across Lewis and Jefferson Counties, NY, from Lowville and the Tug Hill to Watertown and the 1000 Islands. Text us for a quote."
+  path="/service-area/"
+  h1="Where We Work"
+  crumbName="Service Area"
+  lead="We haul junk, furniture, appliances, and whole-house cleanouts across Lewis and Jefferson Counties in New York's North Country. Here are the towns we cover most often."
+>
+  <section class="section" aria-labelledby="lewis-heading">
+    <div class="container">
+      <div class="prose">
+        <h2 id="lewis-heading">Lewis County</h2>
+        <p>
+          Lewis County is farm country, village main streets, and a lot of camps. Typical jobs here include clearing out
+          old farmhouses and outbuildings, emptying hunting camps up on the Tug Hill and in the Adirondack foothills, and
+          hauling furniture and appliances out of village homes in Lowville, Croghan, and Lyons Falls. Long driveways and
+          seasonal roads are normal for us.
+        </p>
+      </div>
+      <TownList county="Lewis County" />
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="jefferson-heading">
+    <div class="container">
+      <div class="prose">
+        <h2 id="jefferson-heading">Jefferson County</h2>
+        <p>
+          Jefferson County runs from Watertown and Fort Drum out to the St. Lawrence River and Lake Ontario. We see a lot
+          of moves here: military families leaving Fort Drum who can't take everything, apartment cleanouts in Watertown
+          and Carthage, and summer cottages in Clayton, Alexandria Bay, Cape Vincent, and Sackets Harbor that need
+          clearing before the season opens or after it closes.
+        </p>
+      </div>
+      <TownList county="Jefferson County" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="outside-heading">
+    <div class="container prose">
+      <h2 id="outside-heading">Don't see your town?</h2>
+      <p>
+        These lists aren't the edge of the map. If you're near the county lines, or in a hamlet we didn't name, text us at
+        <a href={smsHref} data-event="sms_click">{phoneDisplay}</a> with your town and a photo. We'll tell you right away if
+        we can help.
+      </p>
+      <p><Placeholder text="confirm towns" /></p>
+    </div>
+  </section>
+</InfoLayout>

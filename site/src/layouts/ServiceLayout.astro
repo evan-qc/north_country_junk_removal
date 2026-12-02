@@ -1,0 +1,181 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import TextUsButton from '../components/TextUsButton.astro';
+import StepList, { type Step } from '../components/StepList.astro';
+import FAQ from '../components/FAQ.astro';
+import TownList from '../components/TownList.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import Placeholder from '../components/Placeholder.astro';
+import Icon from '../components/Icon.astro';
+import { serviceBySlug } from '../lib/site';
+import { breadcrumbSchema, faqSchema, serviceSchema, type FaqItem } from '../lib/schema';
+
+export interface ServicePageProps {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  serviceType: string;
+  /** Answer-first intro paragraphs (HTML allowed). */
+  intro: string[];
+  takeHeading?: string;
+  takeIntro?: string;
+  take: string[];
+  steps: Step[];
+  whereItGoes: string[];
+  townsText: string;
+  faq: FaqItem[];
+  related: string[];
+  guides?: { href: string; title: string }[];
+  emailSubject: string;
+}
+type Props = ServicePageProps;
+const p = Astro.props;
+const svc = serviceBySlug(p.slug);
+const path = `/${p.slug}/`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: svc.name, path },
+];
+const relatedLinks = p.related.map((slug) => {
+  const r = serviceBySlug(slug);
+  return { href: `/${r.slug}/`, title: r.name, text: r.short };
+});
+const cantTake = ['Paint', 'Solvents', 'Chemicals', 'Propane tanks', 'Asbestos', 'Medical waste', 'Tires'];
+---
+<BaseLayout
+  title={p.title}
+  description={p.description}
+  path={path}
+  emailSubject={p.emailSubject}
+  jsonLd={[
+    serviceSchema({ name: svc.name, serviceType: p.serviceType, description: p.description, path }),
+    breadcrumbSchema(crumbs),
+    faqSchema(p.faq),
+  ]}
+>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{p.h1}</h1>
+      <div class="prose lead">
+        {p.intro.map((para) => <p set:html={para} />)}
+      </div>
+      <div class="btn-row">
+        <a href="/get-a-quote/" class="btn btn--primary">Get a Free Quote</a>
+        <TextUsButton />
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="take-heading">
+    <div class="container columns">
+      <div>
+        <h2 id="take-heading">{p.takeHeading ?? 'What we take'}</h2>
+        {p.takeIntro && <p set:html={p.takeIntro} />}
+        <ul class="check-list">
+          {p.take.map((t) => <li set:html={t} />)}
+        </ul>
+      </div>
+      <div>
+        <h2 id="cant-heading">What we can't take</h2>
+        <p>For safety and legal reasons, these stay off the truck:</p>
+        <ul class="x-list">
+          {cantTake.map((t) => <li>{t}</li>)}
+        </ul>
+        <p class="muted"><Placeholder text="confirm list" /></p>
+        <p>Not sure about something? Text us a photo and we'll tell you, or point you to who can take it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="how-heading">
+    <div class="container">
+      <h2 id="how-heading">How it works</h2>
+      <StepList steps={p.steps} />
+    </div>
+  </section>
+
+  <slot />
+
+  <section class="section" aria-labelledby="where-heading">
+    <div class="container">
+      <div class="prose">
+        <p class="eyebrow"><Icon name="recycle" size={18} class="inline-icon" /> Skip the Landfill</p>
+        <h2 id="where-heading">Where it goes</h2>
+        {p.whereItGoes.map((para) => <p set:html={para} />)}
+        <p><a href="/where-it-goes/">How we decide where everything goes</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="towns-heading">
+    <div class="container">
+      <h2 id="towns-heading">Towns we serve</h2>
+      <p class="prose" set:html={p.townsText} />
+      <TownList compact />
+      <p><a href="/service-area/">Full service area map and notes</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container">
+      <h2 id="faq-heading">Questions people ask</h2>
+      <FAQ items={p.faq} />
+      {
+        p.guides && p.guides.length > 0 && (
+          <div class="prose guides-links">
+            <h3>Local guides</h3>
+            <ul>
+              {p.guides.map((g) => (
+                <li>
+                  <a href={g.href}>{g.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--navy" aria-labelledby="final-cta">
+    <div class="container final-cta">
+      <div>
+        <h2 id="final-cta">Get your {svc.name.toLowerCase()} quote</h2>
+        <p class="lead final-cta__text">
+          Send a photo, get a firm price, and we'll handle the heavy lifting. Reuse first, landfill last.
+        </p>
+        <p><a href="/get-a-quote/" class="btn btn--light">Go to the quote page</a></p>
+      </div>
+      <QuoteForm compact headingLevel="h3" emailSubject={p.emailSubject} />
+    </div>
+  </section>
+
+  <RelatedLinks heading="Related services" links={relatedLinks} />
+</BaseLayout>
+
+<style>
+  .final-cta {
+    display: grid;
+    gap: var(--s4);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .final-cta {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .final-cta__text {
+    color: var(--color-ice);
+  }
+  .guides-links {
+    margin-top: var(--s4);
+  }
+  :global(.inline-icon) {
+    display: inline-block;
+    vertical-align: -3px;
+  }
+</style>

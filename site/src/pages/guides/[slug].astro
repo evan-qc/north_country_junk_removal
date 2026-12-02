@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { resolveRelated } from '../../lib/related';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((g) => ({ params: { slug: g.id }, props: { guide: g } }));
+}
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const related = await resolveRelated(guide.data.related);
+if (!related.some((r) => !r.href.startsWith('/guides/'))) {
+  throw new Error(`Guide "${guide.id}" must list at least one service page in "related".`);
+}
+const place = guide.data.county === 'Both' ? 'Lewis & Jefferson Counties, NY' : `${guide.data.county}, NY`;
+---
+<ArticleLayout
+  title={guide.data.title}
+  pageTitle={`${guide.data.seoTitle ?? guide.data.title} | North Country Junk Removal`}
+  description={guide.data.description}
+  path={`/guides/${guide.id}/`}
+  section={{ name: 'Guides', path: '/guides/' }}
+  datePublished={guide.data.published ?? guide.data.updated}
+  dateModified={guide.data.updated}
+  dateLabel="Updated"
+  place={place}
+  related={related}
+>
+  <Content />
+</ArticleLayout>

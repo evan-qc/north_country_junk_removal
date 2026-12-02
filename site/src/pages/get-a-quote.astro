@@ -1,0 +1,31 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import StepList from '../components/StepList.astro';
+---
+<InfoLayout
+  title="Get a Free Junk Removal Quote | North Country Junk Removal"
+  description="Get a free, firm junk removal quote in Lewis and Jefferson Counties, NY. Send a photo of what needs to go and we'll text back a price. Text us a photo today."
+  path="/get-a-quote/"
+  h1="Get a Free Quote"
+  crumbName="Get a Quote"
+  lead="Tell us what needs to go and we'll send a firm price, usually within a few hours. Photos help us get it right the first time."
+  emailSubject="Quote request"
+  showCta={false}
+>
+  <section class="section" aria-label="Quote request">
+    <div class="container">
+      <QuoteForm emailSubject="Quote request" />
+    </div>
+  </section>
+  <section class="section section--ice" aria-labelledby="next-heading">
+    <div class="container">
+      <h2 id="next-heading">What happens next</h2>
+      <StepList />
+      <p class="prose">
+        Curious what affects the price? Read <a href="/how-we-price/">how we price a job</a>. Wondering what happens to
+        your things? See <a href="/where-it-goes/">where your stuff goes</a>.
+      </p>
+    </div>
+  </section>
+</InfoLayout>

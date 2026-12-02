@@ -1,0 +1,65 @@
+---
+import { counties } from '../lib/site';
+import Placeholder from './Placeholder.astro';
+interface Props {
+  /** Restrict to one county by name. */
+  county?: string;
+  compact?: boolean;
+  showPlaceholder?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { county, compact = false, showPlaceholder = false, headingLevel = 'h3' } = Astro.props;
+const list = county ? counties.filter((c) => c.name === county) : counties;
+const H = headingLevel;
+---
+<div class:list={['towns', { 'towns--compact': compact }]}>
+  {
+    list.map((c) => (
+      <div class="towns__county">
+        {!county && <H class="towns__heading">{c.name}</H>}
+        <ul class="towns__list">
+          {c.towns.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+  {showPlaceholder && <p class="towns__note"><Placeholder text="confirm towns" /></p>}
+</div>
+<style>
+  .towns {
+    display: grid;
+    gap: var(--s3);
+  }
+  @media (min-width: 700px) {
+    .towns:not(:has(> .towns__county:only-of-type)) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .towns__heading {
+    font-size: 1.1rem;
+  }
+  .towns__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+  }
+  .towns__list li {
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    font-size: 0.95rem;
+  }
+  .towns--compact .towns__list li {
+    font-size: 0.9rem;
+  }
+  .towns__note {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+</style>

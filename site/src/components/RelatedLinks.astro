@@ -1,0 +1,28 @@
+---
+interface Props {
+  heading: string;
+  links: { href: string; title: string; text?: string }[];
+}
+const { heading, links } = Astro.props;
+---
+{
+  links.length > 0 && (
+    <section class="section related" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading">{heading}</h2>
+        <ul class="card-grid">
+          {links.map((l) => (
+            <li>
+              <div class="card">
+                <h3>
+                  <a href={l.href}>{l.title}</a>
+                </h3>
+                {l.text && <p>{l.text}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

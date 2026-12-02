@@ -1,0 +1,76 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTASection from '../components/CTASection.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { breadcrumbSchema, articleSchema } from '../lib/schema';
+import { formatDate, isoDate } from '../lib/site';
+
+interface Props {
+  title: string;
+  /** Title tag; defaults to "<h1> | North Country Junk Removal". */
+  pageTitle?: string;
+  description: string;
+  path: string;
+  section: { name: string; path: string };
+  datePublished: Date;
+  dateModified: Date;
+  dateLabel: 'Updated' | 'Job date';
+  place?: string;
+  image?: string;
+  related: { href: string; title: string; text?: string }[];
+}
+const p = Astro.props;
+const crumbs = [{ name: 'Home', path: '/' }, p.section, { name: p.title, path: p.path }];
+const pageTitle = p.pageTitle ?? `${p.title} | North Country Junk Removal`;
+---
+<BaseLayout
+  title={pageTitle}
+  description={p.description}
+  path={p.path}
+  ogType="article"
+  jsonLd={[
+    breadcrumbSchema(crumbs),
+    articleSchema({
+      headline: p.title,
+      description: p.description,
+      path: p.path,
+      datePublished: isoDate(p.datePublished),
+      dateModified: isoDate(p.dateModified),
+      image: p.image,
+    }),
+  ]}
+>
+  <article>
+    <div class="page-head">
+      <div class="container">
+        <Breadcrumbs crumbs={crumbs} />
+        <h1>{p.title}</h1>
+        <p class="article-meta">
+          {p.dateLabel}: <time datetime={isoDate(p.dateModified)}>{formatDate(p.dateModified)}</time>
+          {p.place && <span> · {p.place}</span>}
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container prose article-body">
+        <slot />
+      </div>
+    </div>
+  </article>
+  <CTASection />
+  <RelatedLinks heading="Related" links={p.related} />
+</BaseLayout>
+<style>
+  .article-meta {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .article-body :global(h2) {
+    margin-top: var(--s5);
+  }
+  .article-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+</style>
