@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Marketing site for **North Country Junk Removal** (always exactly this name; tagline "Skip the Landfill") at `https://skipthelandfill.com`. It serves Lewis and Jefferson Counties, NY. The full build spec has four phases. Phase 1 (the static site) is done; Phases 2–4 (Cloudflare Worker `ncjr-api` in `worker/`: quote intake, SMS relay, events) are not started.
+Marketing site for **North Country Junk Removal** (always exactly this name; tagline "Skip the Landfill") at `https://skipthelandfill.com`. It serves Lewis and Jefferson Counties, NY. The full build spec has four phases. Phase 1 (the static site) is done; Phases 2–4 (Cloudflare Worker `ncjr-api` in `worker/`: quote intake, lead viewer, events) are not started. The business number is **Google Voice** (no API): no Twilio, no automated texts, no SMS relay or call forwarding in code; the spec's Twilio sections are superseded.
 
 ## Layout
 - `site/`: Astro 5 static build (`trailingSlash: 'always'`, `scopedStyleStrategy: 'class'`). Plain CSS (`src/styles/tokens.css`, `base.css`, `components.css`), vanilla JS only.
@@ -12,7 +12,7 @@ Marketing site for **North Country Junk Removal** (always exactly this name; tag
 - `scripts/check-jsonld.mjs`, `scripts/check-seo.mjs`: CI checks on `site/dist`. Run `npm run verify` in `site/`.
 
 ## Conventions
-- The phone `+13156171444` / `(315) 617-1444` is **text only**: use `sms:` links and never `tel:` (the check fails on `tel:`).
+- The phone `+13156171444` / `(315) 617-1444` is a Google Voice number, **text only**: use `sms:` links and never `tel:` (the check fails on `tel:`).
 - Every mailto subject starts with `[North Country Junk Removal]`, with a prefilled `Name:/Town:/What needs to go:` body.
 - Unknown facts become visible `[PLACEHOLDER: …]` (the `<Placeholder>` component, or `<mark class="placeholder">` inside strings). Never invent prices, partners, reviews, or stats. No prices anywhere.
 - Meta descriptions are 140–160 chars, unique, name both counties, and end with a CTA. Titles include the full business name. One H1 per page.

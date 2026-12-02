@@ -5,11 +5,11 @@ The marketing site for **North Country Junk Removal** (*Skip the Landfill*). It'
 | Part | What it is | Status |
 | --- | --- | --- |
 | `site/` | Astro 5 static site, deployed to GitHub Pages | **Phase 1: built** |
-| `worker/` | Cloudflare Worker `ncjr-api` (quote intake, lead viewer, SMS relay) | Phase 2–4: not started |
+| `worker/` | Cloudflare Worker `ncjr-api` (quote intake, lead viewer, events) | Phase 2: not started |
 | `scripts/` | Build checks (JSON-LD, SEO, placeholders) and the OG image generator | Built |
 | `.github/workflows/site.yml` | Check, build, Lighthouse, deploy to Pages | Built |
 
-The public number, **(315) 617-1444**, is **text only**. The site never links `tel:`, and the quote flow is text-first until the Phase 2 form ships.
+The public number, **(315) 617-1444**, is a **Google Voice** number used for texting only. Google Voice has no API, so the site never sends texts automatically: customers text it directly, and the owner replies from the Google Voice app. The site never links `tel:`, and the quote flow is text-first until the Phase 2 form ships.
 
 ## Run it locally
 
@@ -119,7 +119,7 @@ cd site && npm run placeholders
 - [ ] Google Business Profile as a service-area business, primary category "Junk removal service", website set to the homepage. Add the profile URL to `business.json` → `social.googleBusinessProfile`.
 - [ ] Google Search Console and Bing Webmaster Tools: verify with a DNS TXT record in Cloudflare and submit `https://skipthelandfill.com/sitemap-index.xml`.
 - [ ] Use the same name, number, and URL on Bing Places, Apple Business Connect, Facebook, Nextdoor, and the Lewis and Jefferson County Chambers of Commerce.
-- [ ] Start Twilio A2P 10DLC registration now (Sole Proprietor brand, customer care/quotes campaign). Use `https://skipthelandfill.com/privacy/` as the opt-in evidence. Approval can take weeks.
+- [ ] Google Voice: turn off call forwarding (or send calls to voicemail) and record a greeting like "This number is text only. Please text us what you need hauled." Honor STOP replies by hand, since Google Voice doesn't handle them automatically.
 - [ ] Fill in the placeholders (`npm run placeholders`).
 
 ## Phase 2 prerequisites (quote form and Worker)
