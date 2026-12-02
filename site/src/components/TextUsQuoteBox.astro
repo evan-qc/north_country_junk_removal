@@ -1,0 +1,72 @@
+---
+/**
+ * "Text us for a quote" box: the fallback when the web form is not configured or JS is off.
+ */
+import Icon from './Icon.astro';
+import { phoneDisplay, smsHref, mailtoLink } from '../lib/site';
+interface Props {
+  compact?: boolean;
+  emailSubject?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+const { compact = false, emailSubject = 'Website inquiry', headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+<div class:list={['quote-box', { 'quote-box--compact': compact }]}>
+  <H class="quote-box__title">Text us for a free quote</H>
+  <p>
+    The fastest way to a price: text a photo or two of what needs to go to
+    <a href={smsHref} data-event="sms_click"><strong>{phoneDisplay}</strong></a>. We usually reply with a firm quote
+    within a few hours.
+  </p>
+  <a href={smsHref} class="btn btn--primary quote-box__btn" data-event="sms_click">
+    <Icon name="sms" size={20} /> Text {phoneDisplay}
+  </a>
+  <H class="quote-box__sub">What to put in your text</H>
+  <ul class="check-list">
+    <li>Your name and town</li>
+    <li>What needs to go, plus photos if you can</li>
+    <li>Any stairs or tight spots we should know about</li>
+    <li>When you'd like it gone (ASAP, this week, or you're flexible)</li>
+  </ul>
+  <p class="quote-box__small">
+    Rather email? <a href={mailtoLink(emailSubject)}>Email us</a> and we'll reply as soon as we can, but texting is
+    quicker.
+  </p>
+</div>
+<style>
+  .quote-box {
+    background: var(--color-paper);
+    border: 2px solid var(--color-navy);
+    border-radius: var(--radius);
+    padding: var(--s3);
+    max-width: 640px;
+    color: var(--color-ink);
+  }
+  @media (min-width: 700px) {
+    .quote-box {
+      padding: var(--s4);
+    }
+  }
+  .quote-box a:not(.btn) {
+    color: var(--color-navy);
+  }
+  .quote-box__title {
+    font-size: 1.5rem;
+    color: var(--color-navy) !important;
+  }
+  .quote-box__sub {
+    font-size: 1.05rem;
+    margin-top: var(--s3);
+    color: var(--color-navy) !important;
+  }
+  .quote-box__btn {
+    width: 100%;
+    max-width: 360px;
+  }
+  .quote-box__small {
+    font-size: 0.95rem;
+    color: var(--color-muted);
+    margin: var(--s2) 0 0;
+  }
+</style>

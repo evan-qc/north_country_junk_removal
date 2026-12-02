@@ -13,8 +13,9 @@ interface Props extends SEOProps {
 }
 const { emailSubject, ...seo } = Astro.props;
 
-const apiBase = (import.meta.env.PUBLIC_API_BASE || 'https://api.skipthelandfill.com').replace(/\/$/, '');
-const apiOrigin = new URL(apiBase).origin;
+import { quoteConfig, quoteFormEnabled } from '../lib/site';
+// The quote form posts straight to the Zapier hook (verified by the Zap via Turnstile).
+const hookOrigin = quoteFormEnabled ? new URL(quoteConfig.hookUrl).origin : '';
 const cfToken = (import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '').trim();
 
 // GitHub Pages cannot send headers, so the CSP ships as a meta tag (production builds only;
@@ -25,9 +26,9 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${apiOrigin} https://cloudflareinsights.com https://challenges.cloudflare.com`,
+  `connect-src 'self' ${hookOrigin} https://cloudflareinsights.com https://challenges.cloudflare.com`.replace('  ', ' '),
   'frame-src https://challenges.cloudflare.com',
-  `form-action 'self' ${apiOrigin}`,
+  "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   'upgrade-insecure-requests',
@@ -47,6 +48,7 @@ const csp = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <noscript><style>.needs-js { display: none !important; }</style></noscript>
     <SEO {...seo} />
     <slot name="head" />
   </head>

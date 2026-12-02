@@ -107,3 +107,22 @@ export function isoDate(d: Date | string): string {
   const date = typeof d === 'string' ? new Date(`${d}T12:00:00Z`) : d;
   return date.toISOString().slice(0, 10);
 }
+
+/**
+ * Quote form config. Both values are public by design: the hook URL ships in the page,
+ * and every submission is verified by the Zap (Turnstile siteverify) before it emails anyone.
+ * If either is missing at build time, the form falls back to the "text us" box.
+ */
+export const quoteConfig = {
+  hookUrl: (import.meta.env.PUBLIC_ZAPIER_HOOK_URL ?? '').trim(),
+  token: (import.meta.env.PUBLIC_ZAPIER_TOKEN ?? '').trim(),
+  turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(),
+};
+export const quoteFormEnabled = quoteConfig.hookUrl.startsWith('https://') || quoteConfig.hookUrl.startsWith('http://localhost')
+  ? Boolean(quoteConfig.turnstileSiteKey)
+  : false;
+
+/** sms: link with a prefilled body (the "?&body=" form works on both iOS and Android). */
+export function smsWithBody(body: string): string {
+  return `sms:${phoneE164}?&body=${encodeURIComponent(body)}`;
+}

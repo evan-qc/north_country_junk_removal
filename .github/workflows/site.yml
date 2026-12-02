@@ -28,8 +28,12 @@ jobs:
       run:
         working-directory: site
     env:
-      # Public build-time values only (Settings > Secrets and variables > Actions > Variables).
-      PUBLIC_API_BASE: ${{ vars.PUBLIC_API_BASE || 'https://api.skipthelandfill.com' }}
+      # Build-time values. All of these end up in the public site by design: the quote form posts
+      # straight to the Zapier hook, and the Zap verifies the Turnstile token (with the Turnstile
+      # secret key, which lives only in Zapier) before emailing anyone. If the hook URL or site key
+      # is missing, the site builds with the "text us" box instead of the form.
+      PUBLIC_ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL }}
+      PUBLIC_ZAPIER_TOKEN: ${{ secrets.ZAPIER_WEBHOOK_SECRET }}
       PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
       PUBLIC_SMS_NUMBER: ${{ vars.PUBLIC_SMS_NUMBER }}
       PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}

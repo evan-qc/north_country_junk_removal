@@ -1,10 +1,13 @@
 ---
 /**
- * Quote intake. Phase 1 ships the "text us" version below; the live form
- * (fields, photo resize, Turnstile, POST /quote) lands in Phase 2 with the Worker.
+ * Quote request form. Posts straight to the Zapier Catch Hook; the Zap verifies the
+ * Turnstile token server-side (secret key lives only in the Zap) before emailing the lead.
+ * Falls back to the "text us" box when not configured, and when JavaScript is off.
  */
 import Icon from './Icon.astro';
-import { phoneDisplay, smsHref, mailtoLink } from '../lib/site';
+import TextUsQuoteBox from './TextUsQuoteBox.astro';
+import { allTowns, phoneDisplay, smsHref, mailtoLink, quoteConfig, quoteFormEnabled } from '../lib/site';
+
 interface Props {
   compact?: boolean;
   emailSubject?: string;
@@ -12,63 +15,310 @@ interface Props {
 }
 const { compact = false, emailSubject = 'Website inquiry', headingLevel = 'h2' } = Astro.props;
 const H = headingLevel;
+const sourcePage = Astro.url.pathname;
+const uid = compact ? 'qf-c' : 'qf';
+const consentText =
+  'Yes, text me about my quote from North Country Junk Removal. Msg & data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help.';
 ---
-<div class:list={['quote-box', { 'quote-box--compact': compact }]} id="quote">
-  <H class="quote-box__title">Text us for a free quote</H>
-  <p>
-    The fastest way to a price: text a photo or two of what needs to go to
-    <a href={smsHref} data-event="sms_click"><strong>{phoneDisplay}</strong></a>. We usually reply with a firm quote
-    within a few hours.
-  </p>
-  <a href={smsHref} class="btn btn--primary quote-box__btn" data-event="sms_click">
-    <Icon name="sms" size={20} /> Text {phoneDisplay}
-  </a>
-  <H class="quote-box__sub">What to put in your text</H>
-  <ul class="check-list">
-    <li>Your name and town</li>
-    <li>What needs to go, plus photos if you can</li>
-    <li>Any stairs or tight spots we should know about</li>
-    <li>When you'd like it gone (ASAP, this week, or you're flexible)</li>
-  </ul>
-  <p class="quote-box__small">
-    Our online quote form with photo upload is coming soon. Rather email? <a href={mailtoLink(emailSubject)}
-      >Email us</a
-    > and we'll reply as soon as we can, but texting is quicker.
-  </p>
-</div>
+{
+  !quoteFormEnabled ? (
+    <TextUsQuoteBox compact={compact} emailSubject={emailSubject} headingLevel={headingLevel} />
+  ) : (
+    <div class:list={['qf', { 'qf--compact': compact }]}>
+      <noscript>
+        <TextUsQuoteBox compact={compact} emailSubject={emailSubject} headingLevel={headingLevel} />
+      </noscript>
+      <form
+        class="qf__form needs-js"
+        id={uid}
+        novalidate
+        data-quote-form
+        data-hook={quoteConfig.hookUrl}
+        data-token={quoteConfig.token}
+        data-sitekey={quoteConfig.turnstileSiteKey}
+        data-towns={JSON.stringify(allTowns)}
+        data-phone-display={phoneDisplay}
+        data-phone-e164={smsHref.replace('sms:', '')}
+        aria-labelledby={`${uid}-title`}
+      >
+        <H class="qf__title" id={`${uid}-title`}>Get a free quote</H>
+        <p class="qf__intro">
+          Tell us what needs to go and we'll text you a firm quote, usually within a few hours. Fields marked
+          <span aria-hidden="true">*</span> are required.
+        </p>
+
+        <div class="qf__summary" role="alert" aria-live="polite" data-summary hidden />
+
+        <div class="qf__grid">
+          <div class="qf__field">
+            <label for={`${uid}-name`}>Your name <span aria-hidden="true">*</span></label>
+            <input id={`${uid}-name`} name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby={`${uid}-name-err`} />
+            <p class="qf__err" id={`${uid}-name-err`} data-err="name" />
+          </div>
+          <div class="qf__field">
+            <label for={`${uid}-phone`}>Mobile number <span aria-hidden="true">*</span></label>
+            <input id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(315) 555-0123" required aria-describedby={`${uid}-phone-err`} />
+            <p class="qf__err" id={`${uid}-phone-err`} data-err="phone" />
+          </div>
+          <div class="qf__field">
+            <label for={`${uid}-town`}>Town <span aria-hidden="true">*</span></label>
+            <input id={`${uid}-town`} name="town" type="text" list={`${uid}-towns`} autocomplete="address-level2" maxlength="60" required aria-describedby={`${uid}-town-err`} />
+            <datalist id={`${uid}-towns`}>
+              {allTowns.map((t) => <option value={t} />)}
+            </datalist>
+            <p class="qf__err" id={`${uid}-town-err`} data-err="town" />
+          </div>
+          <div class="qf__field">
+            <label for={`${uid}-jobType`}>Job type <span aria-hidden="true">*</span></label>
+            <select id={`${uid}-jobType`} name="jobType" required aria-describedby={`${uid}-jobType-err`}>
+              <option value="">Choose one</option>
+              <option>Single item</option>
+              <option>A few items</option>
+              <option>Cleanout</option>
+              <option>Not sure</option>
+            </select>
+            <p class="qf__err" id={`${uid}-jobType-err`} data-err="jobType" />
+          </div>
+        </div>
+
+        <div class="qf__field">
+          <label for={`${uid}-items`}>What needs to go? <span aria-hidden="true">*</span></label>
+          <textarea id={`${uid}-items`} name="items" rows="4" maxlength="2000" required aria-describedby={`${uid}-items-hint ${uid}-items-err`} />
+          <p class="qf__hint" id={`${uid}-items-hint`}>For example: "A sectional couch and a dresser from an upstairs bedroom."</p>
+          <p class="qf__err" id={`${uid}-items-err`} data-err="items" />
+        </div>
+
+        <div class="qf__grid">
+          <div class="qf__field">
+            <label for={`${uid}-timing`}>When? <span aria-hidden="true">*</span></label>
+            <select id={`${uid}-timing`} name="timing" required aria-describedby={`${uid}-timing-err`}>
+              <option value="">Choose one</option>
+              <option>ASAP</option>
+              <option>This week</option>
+              <option>Within a month</option>
+              <option>Flexible</option>
+            </select>
+            <p class="qf__err" id={`${uid}-timing-err`} data-err="timing" />
+          </div>
+          <div class="qf__field">
+            <label for={`${uid}-access`}>Stairs or tight access? <span aria-hidden="true">*</span></label>
+            <select id={`${uid}-access`} name="access" required aria-describedby={`${uid}-access-err`}>
+              <option value="">Choose one</option>
+              <option>None</option>
+              <option>Some stairs</option>
+              <option>Lots of stairs</option>
+              <option>Not sure</option>
+            </select>
+            <p class="qf__err" id={`${uid}-access-err`} data-err="access" />
+          </div>
+        </div>
+
+        <p class="qf__photos">
+          <Icon name="camera" size={20} />
+          <span>Have photos? After you send this, text them to <strong>{phoneDisplay}</strong> and we'll match them to your request.</span>
+        </p>
+
+        <div class="qf__check">
+          <input id={`${uid}-consent`} name="smsConsent" type="checkbox" value="yes" aria-describedby={`${uid}-consent-text`} />
+          <label for={`${uid}-consent`}>Text me updates about my quote</label>
+          <p class="qf__consent" id={`${uid}-consent-text`}>
+            {consentText} See <a href="/privacy/#texting">Privacy &amp; Texting Terms</a>.
+          </p>
+        </div>
+
+        <div class="qf__trap" aria-hidden="true">
+          <label for={`${uid}-website`}>Leave this empty</label>
+          <input id={`${uid}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="sourcePage" value={sourcePage} />
+
+        <div class="qf__turnstile" data-turnstile />
+
+        <button type="submit" class="btn btn--primary qf__submit" data-submit>Send my quote request</button>
+      </form>
+
+      <div class="qf__done" data-done hidden tabindex="-1">
+        <H class="qf__title">Got it! We'll text you a quote, usually within a few hours.</H>
+        <p>Your reference number is <strong data-lead-id></strong>.</p>
+        <p>Have photos? They help us quote accurately. Text them to <span class="nowrap">{phoneDisplay}</span> with your reference number.</p>
+        <a class="btn btn--primary" data-photo-link href={smsHref} data-event="sms_click">
+          <Icon name="camera" size={20} /> <span>Text photos to <span class="nowrap">{phoneDisplay}</span></span>
+        </a>
+      </div>
+
+      <div class="qf__fail" data-fail hidden>
+        <p>
+          Something went wrong sending your request. Text us at <strong>{phoneDisplay}</strong> instead, or try again.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={smsHref} data-event="sms_click"><Icon name="sms" size={20} /> Text {phoneDisplay}</a>
+          <a class="btn btn--secondary" href={mailtoLink(emailSubject)}>Email us</a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { initQuoteForms } from '../scripts/quote-form';
+  initQuoteForms();
+</script>
+
 <style>
-  .quote-box {
+  .qf {
     background: var(--color-paper);
+    color: var(--color-ink);
     border: 2px solid var(--color-navy);
     border-radius: var(--radius);
     padding: var(--s3);
-    max-width: 640px;
-    color: var(--color-ink);
+    max-width: 760px;
   }
   @media (min-width: 700px) {
-    .quote-box {
+    .qf {
       padding: var(--s4);
     }
   }
-  .quote-box a:not(.btn) {
+  .qf a:not(.btn) {
     color: var(--color-navy);
   }
-  .quote-box__title {
+  .qf__title {
     font-size: 1.5rem;
     color: var(--color-navy) !important;
   }
-  .quote-box__sub {
-    font-size: 1.05rem;
-    margin-top: var(--s3);
-    color: var(--color-navy) !important;
-  }
-  .quote-box__btn {
-    width: 100%;
-    max-width: 360px;
-  }
-  .quote-box__small {
-    font-size: 0.95rem;
+  .qf__intro {
     color: var(--color-muted);
-    margin: var(--s2) 0 0;
+  }
+  .qf__grid {
+    display: grid;
+    gap: 0 var(--s3);
+  }
+  @media (min-width: 640px) {
+    .qf:not(.qf--compact) .qf__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1100px) {
+    .qf--compact .qf__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .qf__field {
+    margin-bottom: var(--s2);
+  }
+  .qf label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .qf input[type='text'],
+  .qf input[type='tel'],
+  .qf select,
+  .qf textarea {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: 2px solid #6b7486;
+    border-radius: 8px;
+  }
+  .qf textarea {
+    resize: vertical;
+  }
+  .qf [aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+  .qf__hint {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin: 4px 0 0;
+  }
+  .qf__err {
+    color: var(--color-error);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 4px 0 0;
+  }
+  .qf__err:empty {
+    display: none;
+  }
+  .qf__summary {
+    border: 2px solid var(--color-error);
+    border-radius: 8px;
+    padding: var(--s2);
+    color: var(--color-error);
+    font-weight: 600;
+    margin-bottom: var(--s2);
+  }
+  .qf__photos {
+    display: flex;
+    gap: var(--s1);
+    align-items: flex-start;
+    background: var(--color-ice);
+    border-radius: 8px;
+    padding: var(--s2);
+    font-size: 0.95rem;
+  }
+  .qf__photos .icon {
+    flex: none;
+    margin-top: 2px;
+    color: var(--color-navy);
+  }
+  .qf__check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--s1);
+    align-items: center;
+    margin-bottom: var(--s2);
+  }
+  .qf__check input {
+    width: 24px;
+    height: 24px;
+    margin: 12px;
+    accent-color: var(--color-navy);
+  }
+  .qf__check label {
+    margin: 0;
+  }
+  .qf__consent {
+    grid-column: 2;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    margin: 0;
+  }
+  .qf__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .qf__turnstile:empty {
+    display: none;
+  }
+  .qf__turnstile {
+    margin-bottom: var(--s2);
+  }
+  .qf__submit {
+    width: 100%;
+  }
+  @media (min-width: 640px) {
+    .qf__submit {
+      width: auto;
+    }
+  }
+  .qf__submit[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .qf__done:focus {
+    outline: none;
+  }
+  .qf__fail {
+    margin-top: var(--s3);
+    border-top: 1px solid var(--color-line);
+    padding-top: var(--s2);
   }
 </style>
