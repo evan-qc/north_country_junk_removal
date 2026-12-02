@@ -115,13 +115,21 @@ export function isoDate(d: Date | string): string {
  * If either is missing at build time, the form falls back to the "text us" box.
  */
 export const quoteConfig = {
-  hookUrl: (import.meta.env.PUBLIC_ZAPIER_HOOK_URL ?? '').trim(),
+  hookUrl: normalizeHookUrl(import.meta.env.PUBLIC_ZAPIER_HOOK_URL ?? ''),
   token: (import.meta.env.PUBLIC_ZAPIER_TOKEN ?? '').trim(),
   turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(),
 };
-export const quoteFormEnabled = quoteConfig.hookUrl.startsWith('https://') || quoteConfig.hookUrl.startsWith('http://localhost')
-  ? Boolean(quoteConfig.turnstileSiteKey)
-  : false;
+
+/** Trim the hook URL and add https:// if it was pasted without a scheme. */
+function normalizeHookUrl(raw: string): string {
+  const v = raw.trim();
+  if (!v) return '';
+  return /^https?:\/\//.test(v) ? v : `https://${v}`;
+}
+
+export const quoteFormEnabled =
+  Boolean(quoteConfig.turnstileSiteKey) &&
+  (quoteConfig.hookUrl.startsWith('https://') || quoteConfig.hookUrl.startsWith('http://localhost'));
 
 /** sms: link with a prefilled body (the "?&body=" form works on both iOS and Android). */
 export function smsWithBody(body: string): string {

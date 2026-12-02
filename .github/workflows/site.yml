@@ -32,9 +32,11 @@ jobs:
       # straight to the Zapier hook, and the Zap verifies the Turnstile token (with the Turnstile
       # secret key, which lives only in Zapier) before emailing anyone. If the hook URL or site key
       # is missing, the site builds with the "text us" box instead of the form.
-      PUBLIC_ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL }}
-      PUBLIC_ZAPIER_TOKEN: ${{ secrets.ZAPIER_WEBHOOK_SECRET }}
-      PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+      # Each value is accepted as a repository secret OR variable, under either name, so a
+      # value saved in the "wrong" tab still works.
+      PUBLIC_ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL || vars.ZAPIER_WEBHOOK_URL }}
+      PUBLIC_ZAPIER_TOKEN: ${{ secrets.ZAPIER_WEBHOOK_SECRET || vars.ZAPIER_WEBHOOK_SECRET }}
+      PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY || secrets.PUBLIC_TURNSTILE_SITE_KEY || vars.TURNSTILE_SITE_KEY || secrets.TURNSTILE_SITE_KEY }}
       PUBLIC_SMS_NUMBER: ${{ vars.PUBLIC_SMS_NUMBER }}
       PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
     steps:
@@ -48,6 +50,22 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Report quote form config (values are never printed)
+        run: |
+          has() { [ -n "$1" ] && echo "set" || echo "MISSING"; }
+          echo "Zapier hook URL (secret ZAPIER_WEBHOOK_URL):        $(has "$PUBLIC_ZAPIER_HOOK_URL")"
+          echo "Zapier token    (secret ZAPIER_WEBHOOK_SECRET):     $(has "$PUBLIC_ZAPIER_TOKEN")"
+          echo "Turnstile site key (variable PUBLIC_TURNSTILE_SITE_KEY): $(has "$PUBLIC_TURNSTILE_SITE_KEY")"
+          case "$PUBLIC_ZAPIER_HOOK_URL" in
+            ""|https://hooks.zapier.com/*|hooks.zapier.com/*) ;;
+            *) echo "::warning title=Quote form::ZAPIER_WEBHOOK_URL doesn't look like a Zapier Catch Hook URL (expected https://hooks.zapier.com/hooks/catch/...)." ;;
+          esac
+          if [ -z "$PUBLIC_ZAPIER_HOOK_URL" ] || [ -z "$PUBLIC_TURNSTILE_SITE_KEY" ]; then
+            echo "::warning title=Quote form disabled::The site is being built with the 'text us' box instead of the quote form because the hook URL or the Turnstile site key is missing. See README > Quote form setup."
+          else
+            echo "Quote form: ENABLED"
+          fi
 
       - name: Type and template check
         run: npx astro check
