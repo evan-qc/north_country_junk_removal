@@ -106,6 +106,9 @@ for (const file of files) {
     if (q.get('body') !== 'Name:\nTown:\nWhat needs to go:') err(`mailto without prefilled body: ${url}`);
   }
 
+  // Owner-facing placeholders should not ship unnoticed.
+  if (html.includes('[PLACEHOLDER')) warnings.push(`${path}: contains [PLACEHOLDER: …] text`);
+
   // No tap-to-call: the business number is text only.
   if (/href="tel:/.test(html)) err('tel: link found (the business number is text only)');
 }

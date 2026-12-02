@@ -1,7 +1,7 @@
 ---
 import InfoLayout from '../layouts/InfoLayout.astro';
 import DiversionCounter from '../components/DiversionCounter.astro';
-import Placeholder from '../components/Placeholder.astro';
+import { showDiversionCounter } from '../lib/site';
 import Icon from '../components/Icon.astro';
 
 const order = [
@@ -37,7 +37,7 @@ const partnerTypes = [
 ---
 <InfoLayout
   title="Where Your Stuff Goes | North Country Junk Removal"
-  description="Where your junk goes in Lewis and Jefferson Counties, NY: reuse first, then donation and recycling, with the landfill last. Text us a photo for a free quote."
+  description="Where your junk goes in Lewis and Jefferson Counties, NY: reuse first, then donation and recycling, with the landfill last. Request a free quote online today."
   path="/where-it-goes/"
   h1="Where Your Stuff Goes"
   crumbName="Where It Goes"
@@ -78,12 +78,17 @@ const partnerTypes = [
     </div>
   </section>
 
-  <section class="section section--navy" aria-labelledby="count-heading">
-    <div class="container">
-      <h2 id="count-heading">Our running count</h2>
-      <DiversionCounter tone="navy" />
-    </div>
-  </section>
+  {/* Hidden until diversion.json has real numbers (see showDiversionCounter in lib/site.ts). */}
+  {
+    showDiversionCounter && (
+      <section class="section section--navy" aria-labelledby="count-heading">
+        <div class="container">
+          <h2 id="count-heading">Our running count</h2>
+          <DiversionCounter tone="navy" />
+        </div>
+      </section>
+    )
+  }
 
   <section class="section" aria-labelledby="partners-heading">
     <div class="container prose">
@@ -92,11 +97,11 @@ const partnerTypes = [
       <ul class="check-list">
         {partnerTypes.map((p) => <li>{p}</li>)}
       </ul>
-      <p><Placeholder text="partner names" /></p>
+      <p>Our donation partners include the Christian Community Center in Turin.</p>
       <h2>What we can't take</h2>
       <p>
         Paint, solvents, chemicals, propane tanks, asbestos, medical waste, and tires need special handling that we
-        aren't set up for. <Placeholder text="confirm list" /> Your county solid waste office can point you to drop-off
+        aren't set up for. Your county solid waste office can point you to drop-off
         options for those.
       </p>
       <p>

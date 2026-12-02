@@ -1,7 +1,7 @@
 ---
 title: How to Get Rid of a Mattress in Lewis County, NY
 seoTitle: Mattress Disposal in Lewis County
-description: Your options for getting rid of an old mattress in Lewis County, NY, from donation and the county transfer stations to pickup. Text us a photo for a quote.
+description: Your options for getting rid of an old mattress in Lewis County, NY, from donation and the county transfer stations to pickup. Get a free quote online.
 published: 2026-12-01
 updated: 2026-12-02
 county: Lewis County
@@ -46,7 +46,7 @@ See our guide to [Lewis County transfer station fees](/guides/lewis-county-trans
 
 If you don't have a truck, can't lift it, or the mattress is upstairs, a pickup is the easiest route. We carry mattresses out from any room, along with box springs, frames, and headboards. We check every mattress for donation before anything is thrown away, and metal frames and bed rails get recycled as scrap.
 
-Text a photo and the size to our number, and we'll send back a firm price. Most mattress pickups are quick, and we can add other items to the same trip. Learn more on our [mattress removal page](/mattress-removal/).
+[Request a free quote](/get-a-quote/) online with the size (or text us a photo), and we'll send back a firm price. Most mattress pickups are quick, and we can add other items to the same trip. Learn more on our [mattress removal page](/mattress-removal/).
 
 ## What about bed bugs?
 

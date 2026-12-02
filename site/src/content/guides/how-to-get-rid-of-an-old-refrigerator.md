@@ -1,7 +1,7 @@
 ---
 title: How to Get Rid of an Old Refrigerator in the North Country
 seoTitle: Get Rid of an Old Refrigerator
-description: How to get rid of an old fridge or freezer in Lewis and Jefferson Counties, NY, including refrigerant rules, drop-off, and pickup. Text us a photo for a quote.
+description: How to get rid of an old fridge or freezer in Lewis and Jefferson Counties, NY, including refrigerant rules, drop-off, and pickup. Get a free quote online.
 published: 2026-12-01
 updated: 2026-12-02
 county: Both
@@ -44,7 +44,7 @@ Very old fridges use a lot more electricity than new ones, so they're usually be
 
 **Jefferson County:** the county Recycling Center & Transfer Station at 27138 State Route 12 in Watertown accepts white goods, including refrigerators, stoves, and water heaters, **at no charge**. It's open Monday–Friday 7:30 AM–3:00 PM and Saturday 7:30 AM–1:00 PM, and it's closed on major holidays. The county's pages don't say whether the refrigerant has to be removed first, so call (315) 786-6900 before you go. Source: [Jefferson County transfer station guidelines](https://www.jeffersoncountyny.gov/transfer-station-guidelines).
 
-**Pickup:** if you don't have a truck, a dolly, and a second person, a pickup is the safer choice. A full-size fridge can weigh 250 pounds or more, and stairs make it worse. We remove fridges and freezers from kitchens, basements, garages, and camps across both counties. We keep them upright, protect your floors and door frames, and make sure the refrigerant is recovered by a certified technician before the metal is recycled. Text a photo for a firm quote, or read more on our [appliance removal page](/appliance-removal/).
+**Pickup:** if you don't have a truck, a dolly, and a second person, a pickup is the safer choice. A full-size fridge can weigh 250 pounds or more, and stairs make it worse. We remove fridges and freezers from kitchens, basements, garages, and camps across both counties. We keep them upright, protect your floors and door frames, and make sure the refrigerant is recovered by a certified technician before the metal is recycled. [Request a free quote](/get-a-quote/) online, or read more on our [appliance removal page](/appliance-removal/).
 
 ## Quick answers
 

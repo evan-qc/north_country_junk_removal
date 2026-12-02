@@ -1,7 +1,7 @@
 ---
 title: Lewis County Transfer Station Fees and What to Bring
 seoTitle: Lewis County Transfer Station Fees
-description: Lewis County, NY transfer station fees, hours, and what to bring for the Lowville and Croghan sites, plus when a pickup makes more sense. Text us a photo for a quote.
+description: Lewis County, NY transfer station fees and hours for Lowville and Croghan, what to bring, and when a pickup makes more sense. Get a free quote online.
 published: 2026-12-01
 updated: 2026-12-02
 county: Lewis County
@@ -70,4 +70,4 @@ The transfer station is a good option if you have a truck, a free weekday mornin
 - You're clearing out a whole house, camp, garage, or basement
 - You'd rather see things resold, donated, or recycled than thrown away
 
-When we haul a load, we sort it first: reusable items are resold or donated, metal is recycled, and only what's left is thrown away. Text a photo for a firm quote, or see our [garage and basement cleanout](/garage-basement-cleanouts/) and [furniture removal](/furniture-removal/) pages.
+When we haul a load, we sort it first: reusable items are resold or donated, metal is recycled, and only what's left is thrown away. [Request a free quote](/get-a-quote/) online, or see our [garage and basement cleanout](/garage-basement-cleanouts/) and [furniture removal](/furniture-removal/) pages.

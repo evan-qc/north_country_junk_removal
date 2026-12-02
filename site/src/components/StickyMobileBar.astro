@@ -3,8 +3,8 @@ import Icon from './Icon.astro';
 import { smsHref } from '../lib/site';
 ---
 <div class="sticky-bar" aria-label="Quick contact">
-  <a href={smsHref} class="btn btn--light" data-event="sms_click"><Icon name="sms" size={20} /> Text Us</a>
   <a href="/get-a-quote/" class="btn btn--primary">Get a Quote</a>
+  <a href={smsHref} class="btn btn--light" data-event="sms_click"><Icon name="sms" size={20} /> Text Us</a>
 </div>
 <style>
   .sticky-bar {

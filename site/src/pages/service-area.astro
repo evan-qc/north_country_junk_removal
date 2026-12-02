@@ -1,12 +1,11 @@
 ---
 import InfoLayout from '../layouts/InfoLayout.astro';
 import TownList from '../components/TownList.astro';
-import Placeholder from '../components/Placeholder.astro';
 import { phoneDisplay, smsHref } from '../lib/site';
 ---
 <InfoLayout
   title="Service Area: Lewis & Jefferson, NY | North Country Junk Removal"
-  description="Junk removal and cleanouts across Lewis and Jefferson Counties, NY, from Lowville and the Tug Hill to Watertown and the 1000 Islands. Text us for a quote."
+  description="Junk removal and cleanouts across Lewis and Jefferson Counties, NY, from Lowville and the Tug Hill to Watertown and the 1000 Islands. Get a free quote online."
   path="/service-area/"
   h1="Where We Work"
   crumbName="Service Area"
@@ -46,11 +45,9 @@ import { phoneDisplay, smsHref } from '../lib/site';
     <div class="container prose">
       <h2 id="outside-heading">Don't see your town?</h2>
       <p>
-        These lists aren't the edge of the map. If you're near the county lines, or in a hamlet we didn't name, text us at
-        <a href={smsHref} data-event="sms_click">{phoneDisplay}</a> with your town and a photo. We'll tell you right away if
-        we can help.
+        These lists aren't the edge of the map. If you're near the county lines, or in a hamlet we didn't name, <a href="/get-a-quote/">request a quote</a> anyway or text us at
+        <a href={smsHref} data-event="sms_click">{phoneDisplay}</a>. We'll tell you right away if we can help.
       </p>
-      <p><Placeholder text="confirm towns" /></p>
     </div>
   </section>
 </InfoLayout>

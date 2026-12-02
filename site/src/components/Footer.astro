@@ -1,5 +1,7 @@
 ---
 import Logo from './Logo.astro';
+import { Image } from 'astro:assets';
+import quantifyLogo from '../assets/brand/quantify-logo-white.png';
 import { services, counties, phoneDisplay, smsHref, mailtoLink, BUSINESS_NAME, TAGLINE } from '../lib/site';
 import business from '../data/business.json';
 interface Props {
@@ -14,9 +16,10 @@ const year = new Date().getFullYear();
       <Logo size={64} wordmark={false} loading="lazy" />
       <p class="site-footer__name">{BUSINESS_NAME}</p>
       <p class="site-footer__tagline">{TAGLINE}</p>
+      <p><a href="/get-a-quote/">Request a free quote online</a></p>
       <p>
-        Text us: <a href={smsHref} data-event="sms_click">{phoneDisplay}</a><br />
-        <span class="site-footer__small">Text only. Send a photo and we'll send a quote.</span>
+        Or text us: <a href={smsHref} data-event="sms_click">{phoneDisplay}</a><br />
+        <span class="site-footer__small">Text only. Photos welcome.</span>
       </p>
       <p>
         <a href={mailtoLink(emailSubject)}>Email us</a>
@@ -63,6 +66,12 @@ const year = new Date().getFullYear();
   <div class="container site-footer__bottom">
     <p>&copy; {year} {BUSINESS_NAME}. All rights reserved.</p>
     <p><a href="/privacy/">Privacy &amp; Texting Terms</a></p>
+    <p class="site-footer__credit">
+      <a href="https://www.quantify-consulting.com/" rel="noopener">
+        <span>Powered by</span>
+        <Image src={quantifyLogo} height={24} densities={[1, 2]} alt="Quantify" loading="lazy" class="site-footer__credit-logo" />
+      </a>
+    </p>
   </div>
 </footer>
 
@@ -133,6 +142,7 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: var(--s1) var(--s3);
     border-top: 1px solid rgb(237 251 254 / 0.2);
     margin-top: var(--s4);
@@ -141,5 +151,19 @@ const year = new Date().getFullYear();
   }
   .site-footer__bottom p {
     margin: 0;
+  }
+  .site-footer__credit a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--tap);
+    text-decoration: none;
+  }
+  .site-footer__credit a:hover span {
+    text-decoration: underline;
+  }
+  .site-footer__credit-logo {
+    height: 24px;
+    width: auto;
   }
 </style>

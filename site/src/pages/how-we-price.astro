@@ -2,13 +2,12 @@
 import InfoLayout from '../layouts/InfoLayout.astro';
 import StepList from '../components/StepList.astro';
 import Icon from '../components/Icon.astro';
-import Placeholder from '../components/Placeholder.astro';
 
 const factors = [
   {
     icon: 'truck',
     title: 'How much space it takes in the trailer',
-    text: 'Volume is the biggest factor. One recliner takes a corner of the trailer; a full basement can take several loads. Photos help us estimate it closely.',
+    text: 'Volume is the biggest factor. One recliner takes a corner of the trailer; a full basement can take several loads. Photos (by text) help us estimate it closely.',
   },
   {
     icon: 'stairs',
@@ -29,13 +28,13 @@ const factors = [
 ---
 <InfoLayout
   title="How Junk Removal Pricing Works | North Country Junk Removal"
-  description="How junk removal pricing works in Lewis and Jefferson Counties, NY: what affects your price and how you get a firm quote before work starts. Text us a photo."
+  description="How junk removal pricing works in Lewis and Jefferson Counties, NY: what affects your price and how you get a firm quote up front. Get a free quote online."
   path="/how-we-price/"
   h1="How We Price Your Job"
   crumbName="How We Price"
-  lead="Every job is different, so we don't post a price list. Instead, you send a photo and get a firm quote for your exact job, before we lift anything."
+  lead="Every job is different, so we don't post a price list. Instead, you tell us what needs to go and get a firm quote for your exact job, before we lift anything."
   ctaHeading="Get your firm quote"
-  ctaText="Send a photo of what needs to go and we'll text back a firm price, usually within a few hours."
+  ctaText="Fill out our quick quote form and we'll text back a firm price, usually within a few hours."
 >
   <section class="section" aria-labelledby="factors-heading">
     <div class="container">
@@ -63,8 +62,8 @@ const factors = [
       <StepList
         steps={[
           {
-            title: 'Send photos',
-            text: 'Text photos to our number or use the quote form. Add your town, any stairs, and when you want it gone.',
+            title: 'Request a quote',
+            text: 'Use the quote form: add your town, any stairs, and when you want it gone. Photos help, so text them to us.',
             icon: 'camera',
           },
           {
@@ -91,7 +90,6 @@ const factors = [
         <li>If there's more on site than the photos showed, we tell you the new price before we load the extra, and you decide.</li>
         <li>No hidden fuel charges, dump fees, or "extra" line items added afterward.</li>
       </ul>
-      <p><Placeholder text="confirm these pricing promises" /></p>
       <h2>Why no price list?</h2>
       <p>
         A price list would force us to guess high to cover every situation. A free photo quote lets us price your
