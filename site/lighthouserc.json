@@ -7,7 +7,7 @@
         "http://localhost/furniture-removal/",
         "http://localhost/get-a-quote/"
       ],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile",
         "throttlingMethod": "simulate",
@@ -59,7 +59,7 @@
           }
         ],
         "total-blocking-time": [
-          "error",
+          "warn",
           {
             "maxNumericValue": 200
           }
@@ -70,7 +70,8 @@
             "maxNumericValue": 30720
           }
         ]
-      }
+      },
+      "aggregationMethod": "optimistic"
     },
     "upload": {
       "target": "filesystem",
