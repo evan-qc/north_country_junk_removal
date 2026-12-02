@@ -178,6 +178,10 @@ strong {
   color: var(--color-ink);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .muted {
   color: var(--color-muted);
 }

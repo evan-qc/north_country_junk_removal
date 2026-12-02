@@ -2,6 +2,8 @@
 import InfoLayout from '../layouts/InfoLayout.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import StepList from '../components/StepList.astro';
+import TextUsButton from '../components/TextUsButton.astro';
+import { quoteFormEnabled } from '../lib/site';
 ---
 <InfoLayout
   title="Get a Free Junk Removal Quote | North Country Junk Removal"
@@ -16,6 +18,18 @@ import StepList from '../components/StepList.astro';
   <section class="section" aria-label="Quote request">
     <div class="container">
       <QuoteForm emailSubject="Quote request" />
+      {
+        quoteFormEnabled && (
+          <div class="prose text-instead">
+            <h2>Prefer to text?</h2>
+            <p>
+              Text a photo or two of what needs to go, plus your town, and we'll reply with a firm quote. It's often the
+              quickest way.
+            </p>
+            <TextUsButton />
+          </div>
+        )
+      }
     </div>
   </section>
   <section class="section section--ice" aria-labelledby="next-heading">
@@ -29,3 +43,8 @@ import StepList from '../components/StepList.astro';
     </div>
   </section>
 </InfoLayout>
+<style>
+  .text-instead {
+    margin-top: var(--s5);
+  }
+</style>
